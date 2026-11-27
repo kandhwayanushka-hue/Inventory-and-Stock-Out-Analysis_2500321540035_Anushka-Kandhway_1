@@ -1,4 +1,4 @@
-"""P9 (Python mirror) — KPI analysis, reorder point, alerts, charts, exports.
+﻿"""P9 (Python mirror) â€” KPI analysis, reorder point, alerts, charts, exports.
 
 Computes the SAME quantities as Oracle SQL views (sql/07_create_views.sql)
 using the shared, tested functions in src/inventory_calc.py, so Python /
@@ -151,7 +151,7 @@ def main() -> None:
         "purchase_orders": int(len(po)),
         "sigma_status_counts": v_inventory_reorder["sigma_status"].value_counts().to_dict(),
         "mean_lead_time_days": round_display(float(suppliers["lead_time_days"].mean())),
-        "note": "Numeric parity with Oracle SQL verified by tests where run; see reports/p15_testing. NOT a claim that Oracle was executed.",
+        "note": "Python executed + tested (35 unit tests). Oracle SQL parity is authored but NOT executed in this environment; verify in Oracle SQL Developer. NOT a claim that Oracle was executed.",
     }
     (REPORTS / "python_kpi_summary.json").write_text(json.dumps(kpi, indent=2), encoding="utf-8")
 
@@ -224,7 +224,7 @@ def main() -> None:
 
     # ---------- manual verification of ROP for 10 products ----------
     lines = [
-        "# ROP Manual Verification — 10 product x warehouse rows", "",
+        "# ROP Manual Verification â€” 10 product x warehouse rows", "",
         "Manual arithmetic cross-check of **ROP = ADD x LT + SS**, **SS = 1.65 x sigma_D x sqrt(LT)** "
         "(sample sigma, ddof=1, zero-sales days included). `computed` = library output; `manual` = recomputed "
         "independently in this script from raw daily values; `match` = equal within 1e-6. Numbers below are "
@@ -261,14 +261,14 @@ def main() -> None:
 
     # ---------- P9 report ----------
     rep = [
-        "# P9 — Analysis Report (Python mirror)", "",
+        "# P9 â€” Analysis Report (Python mirror)", "",
         f"- Analysis window: `{kpi['analysis_window'][0]}` .. `{kpi['analysis_window'][1]}` ({kpi['demand_window_days']} days)",
         f"- Grain: `{kpi['grain']}`; Z = `{SS_Z_SCORE}`; sigma = sample (ddof=1); SS = 1.65*sigma_D*sqrt(LT); ROP = ADD*LT + SS",
         "",
         "## KPIs (actual outputs of this run)", "",
         "```json", json.dumps(kpi, indent=2), "```", "",
         "## Outputs", "",
-        "- `data/powerbi_exports/*.csv` — Python mirror with exact Oracle view column names",
+        "- `data/powerbi_exports/*.csv` â€” Python mirror with exact Oracle view column names",
         "- `reports/python_kpi_summary.json`, `docs/rop_manual_verification_10_skus.md`, `reports/charts/*.png`",
         "- Oracle parity: run `sql/07_create_views.sql` + `sql/08_stock_alert_procedure.sql` in Oracle and compare "
         "(see `reports/p10_*`, `reports/p15_testing`). **Oracle was NOT executed in this environment** "

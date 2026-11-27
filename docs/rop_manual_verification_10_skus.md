@@ -1,4 +1,4 @@
-# ROP Manual Verification — 10 product x warehouse rows
+# ROP Manual Verification â€” 10 product x warehouse rows
 
 Manual arithmetic cross-check of **ROP = ADD x LT + SS**, **SS = 1.65 x sigma_D x sqrt(LT)** (sample sigma, ddof=1, zero-sales days included). `computed` = library output; `manual` = recomputed independently in this script from raw daily values; `match` = equal within 1e-6. Numbers below are actual outputs of this run. Rounding is display-only (4 dp).
 

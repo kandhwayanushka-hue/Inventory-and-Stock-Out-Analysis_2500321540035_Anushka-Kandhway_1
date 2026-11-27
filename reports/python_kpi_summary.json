@@ -28,5 +28,5 @@
     "OK": 399
   },
   "mean_lead_time_days": 8.75,
-  "note": "Numeric parity with Oracle SQL verified by tests where run; see reports/p15_testing. NOT a claim that Oracle was executed."
+  "note": "Python executed + tested (35 unit tests). Oracle SQL parity is authored but NOT executed in this environment; verify in Oracle SQL Developer. NOT a claim that Oracle was executed."
 }

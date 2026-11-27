@@ -1,4 +1,4 @@
-# P9 — Analysis Report (Python mirror)
+# P9 â€” Analysis Report (Python mirror)
 
 - Analysis window: `2022-01-01` .. `2024-01-01` (731 days)
 - Grain: `product_id x warehouse_id`; Z = `1.65`; sigma = sample (ddof=1); SS = 1.65*sigma_D*sqrt(LT); ROP = ADD*LT + SS
@@ -36,13 +36,13 @@
     "OK": 399
   },
   "mean_lead_time_days": 8.75,
-  "note": "Numeric parity with Oracle SQL verified by tests where run; see reports/p15_testing. NOT a claim that Oracle was executed."
+  "note": "Python executed + tested (35 unit tests). Oracle SQL parity is authored but NOT executed in this environment; verify in Oracle SQL Developer. NOT a claim that Oracle was executed."
 }
 ```
 
 ## Outputs
 
-- `data/powerbi_exports/*.csv` — Python mirror with exact Oracle view column names
+- `data/powerbi_exports/*.csv` â€” Python mirror with exact Oracle view column names
 - `reports/python_kpi_summary.json`, `docs/rop_manual_verification_10_skus.md`, `reports/charts/*.png`
 - Oracle parity: run `sql/07_create_views.sql` + `sql/08_stock_alert_procedure.sql` in Oracle and compare (see `reports/p10_*`, `reports/p15_testing`). **Oracle was NOT executed in this environment** (no Oracle client/server available); statuses are NOT EXECUTED.
 
