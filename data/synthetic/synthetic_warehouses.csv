@@ -1,0 +1,21 @@
+warehouse_id,store_id,region,warehouse_name,city,capacity_units,data_source,is_synthetic
+WH001,S001,East,Warehouse S001 East,Bengaluru,4017,synthetic,1
+WH002,S001,North,Warehouse S001 North,Mumbai,3397,synthetic,1
+WH003,S001,South,Warehouse S001 South,Delhi,2310,synthetic,1
+WH004,S001,West,Warehouse S001 West,Chennai,4202,synthetic,1
+WH005,S002,East,Warehouse S002 East,Hyderabad,2954,synthetic,1
+WH006,S002,North,Warehouse S002 North,Pune,2495,synthetic,1
+WH007,S002,South,Warehouse S002 South,Kolkata,2527,synthetic,1
+WH008,S002,West,Warehouse S002 West,Ahmedabad,1522,synthetic,1
+WH009,S003,East,Warehouse S003 East,Bengaluru,914,synthetic,1
+WH010,S003,North,Warehouse S003 North,Mumbai,2995,synthetic,1
+WH011,S003,South,Warehouse S003 South,Delhi,4495,synthetic,1
+WH012,S003,West,Warehouse S003 West,Chennai,787,synthetic,1
+WH013,S004,East,Warehouse S004 East,Hyderabad,4362,synthetic,1
+WH014,S004,North,Warehouse S004 North,Pune,4224,synthetic,1
+WH015,S004,South,Warehouse S004 South,Kolkata,1745,synthetic,1
+WH016,S004,West,Warehouse S004 West,Ahmedabad,3342,synthetic,1
+WH017,S005,East,Warehouse S005 East,Bengaluru,1243,synthetic,1
+WH018,S005,North,Warehouse S005 North,Mumbai,3911,synthetic,1
+WH019,S005,South,Warehouse S005 South,Delhi,3652,synthetic,1
+WH020,S005,West,Warehouse S005 West,Chennai,2095,synthetic,1

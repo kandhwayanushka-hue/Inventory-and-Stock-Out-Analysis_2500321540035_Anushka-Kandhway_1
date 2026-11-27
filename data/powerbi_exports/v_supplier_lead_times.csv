@@ -1,0 +1,9 @@
+supplier_id,supplier_name,lead_time_days,lead_time_days_flag,is_synthetic
+SUP001,Synthetic Supplier 1,4,OK,1
+SUP002,Synthetic Supplier 2,12,OK,1
+SUP003,Synthetic Supplier 3,10,OK,1
+SUP004,Synthetic Supplier 4,8,OK,1
+SUP005,Synthetic Supplier 5,8,OK,1
+SUP006,Synthetic Supplier 6,13,OK,1
+SUP007,Synthetic Supplier 7,4,OK,1
+SUP008,Synthetic Supplier 8,11,OK,1

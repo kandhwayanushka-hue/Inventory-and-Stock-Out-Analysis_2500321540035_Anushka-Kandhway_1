@@ -1,0 +1,15 @@
+test_case_id,area,test_description,expected,actual,status,evidence
+V-01,naming,column names consistent across layers,aligned,aligned,PASS,docs/data_dictionary.md + sql/01 + cleaned CSVs + views
+V-02,parity,Python calc_* vs inventory_calc tests,correct,35 tests OK,PASS,reports/p15_testing/python_test_results.txt
+V-03,parity,Python vs Oracle ADD/SS/ROP,identical,NOT EXECUTED,NOT_EXECUTED,sql/07 + docs
+V-04,alerts,same precedence + labels everywhere,identical,Python PASS; SQL/DAX NOT EXECUTED,PASS(python) / NOT_EXECUTED,docs/project_decisions.md
+V-05,fk,8 FK checks 0 orphan,PASS,PASS,PASS,reports/p4b_integration_summary_report.md
+V-06,oracle_fk,Oracle FK orphan checks=0,0,NOT EXECUTED,NOT_EXECUTED,sql/05_verify_data.sql
+V-07,dq,no silent deletion; quarantine+log,yes,yes,PASS,data/quarantine + reports/data_cleaning_log.csv
+V-08,dq,1 neg stock + 1 missing safety + 1 invalid PO + 360 zero,as listed,as listed,PASS,reports/p4b_* + p6_*
+V-09,repro,seed 42 reproducible,identical,identical,PASS,
+V-10,raw,Kaggle sha256 unchanged,identical,identical,PASS,c7b601...00046
+V-11,oracle,DDL+load+verify+MINUS,executes,NOT EXECUTED,NOT_EXECUTED,sql/*
+V-12,plsql,sp_generate_stock_alerts,populates+labels+exception,NOT EXECUTED,NOT_EXECUTED,sql/08
+V-13,powerbi,4 pages+DAX+relationships,consistent,NOT EXECUTED,NOT_EXECUTED,docs/P12*
+V-14,srs,no silent scope change,aligned,aligned,PASS,docs/P3_SRS_Final_v2.md

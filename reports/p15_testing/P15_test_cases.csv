@@ -1,0 +1,33 @@
+test_case_id,test_description,input,expected_result,actual_result,status,remarks
+TC-CALC-01,Safety stock formula,sigma_D=10; LT=4; Z=1.65,SS=33.0,SS=33.0,PASS,tests.test_inventory_calc.TestSafetyStock
+TC-CALC-02,ROP formula,ADD=10; LT=5; SS=7,ROP=57.0,ROP=57.0,PASS,TestReorderPoint
+TC-CALC-03,ADD definition,daily [10;20;30],ADD=20.0,ADD=20.0,PASS,TestAvgDailyDemand
+TC-CALC-04,zero-sales days counted,[10;0;0;10],ADD=5.0,ADD=5.0,PASS,denominator includes zeros
+TC-CALC-05,sample sigma ddof=1,[2;4;4;4;5;5;7;9],sample not population,sample correct,PASS,not population sigma
+TC-CALC-06,no intermediate rounding,1/3 then *3,ROP=1.0 +-1e-12,ROP=1.0,PASS,unrounded intermediates
+TC-CALC-07,4-dp display rounding only,1.23456789,display 1.2346; stored unrounded,1.2346,PASS,round_display
+TC-SIG-01,fewer than two demand observations,N=0 or N=1,sigma NULL; INSUFFICIENT_DATA; SS=0,NULL; INSUFFICIENT_DATA; SS=0,PASS,not fabricated
+TC-SIG-02,all-zero-sales days,[0;0;0;0],sigma=0; ADD=0 -> NO_DEMAND,0; NO_DEMAND,PASS,
+TC-ALERT-01,zero demand precedence,ADD=0; stock=0,NO_DEMAND,NO_DEMAND,PASS,not CRITICAL
+TC-ALERT-02,zero stock,ADD>0; stock=0,CRITICAL_ZERO_STOCK,CRITICAL_ZERO_STOCK,PASS,
+TC-ALERT-03,negative stock,stock=-3,invalid -> quarantine + CHECK; raw alt WARNING,quarantine+CHECK,PASS,not produced by alert
+TC-ALERT-04,stock below ROP,stock=99; ROP=100,WARNING_BELOW_ROP,WARNING_BELOW_ROP,PASS,
+TC-ALERT-05,boundary stock=ROP,stock=100; ROP=100,WARNING_BELOW_ROP (<=),WARNING_BELOW_ROP,PASS,
+TC-ALERT-06,stock above ROP,stock=101; ROP=100,HEALTHY,HEALTHY,PASS,
+TC-ALERT-07,exact labels,set,NO_DEMAND;CRITICAL_ZERO_STOCK;WARNING_BELOW_ROP;HEALTHY,match,PASS,
+TC-DQ-01,raw Kaggle unmodified,sha256 before/after,c7b601...00046==c7b601...00046,identical,PASS,reports/p4b_*.json
+TC-DQ-02,no silent deletion,invalid raw,quarantine+log,data/quarantine + data_cleaning_log.csv,PASS,
+TC-DQ-03,1 negative current_stock,synthetic raw -5,quarantined INV-03 + CHECK,quarantined,PASS,
+TC-DQ-04,missing safety stock,raw NULL,kept+flag MISSING_SOURCE_VALUE; computed SS not fabricated,flag,PASS,INV-08
+TC-DQ-05,1 receipt<order PO,raw injected,quarantined PO-03 + CHECK,quarantined,PASS,
+TC-DQ-06,duplicate rows,exact dup,quarantine keep first,quarantine,PASS,also raw Kaggle has 0 dupes
+TC-DQ-07,360 zero-sales,Kaggle,kept; counted; NO_DEMAND analysis,360 kept,PASS,
+TC-DQ-08,missing values,NULL,quarantine where required; flagged where optional,per rules,PASS,
+TC-FK-01,8 FK checks,all,0 null + 0 orphan PASS,0 null + 0 orphan PASS,PASS,reports/p4b_*.json
+TC-PAR-01,Python vs Oracle parity,same inputs,identical ADD/SS/ROP + labels,NOT EXECUTED,NOT_EXECUTED,no Oracle in env; run + compare
+TC-PAR-02,Oracle STDDEV_SAMP vs Python ddof=1 vs STDEV.S,same series,identical sigma,NOT EXECUTED,NOT_EXECUTED,documented
+TC-SQL-01,Oracle DDL + constraints + load + verify,sql/*.sql,executes; counts match,NOT EXECUTED,NOT_EXECUTED,run in SQL Developer
+TC-SQL-02,PL/SQL sp_generate_stock_alerts,v_inventory_reorder,stock_alerts populated; labels; exception handler,NOT EXECUTED,NOT_EXECUTED,
+TC-PBI-01,Power BI 4 pages + DAX + relationships,build,consistent KPIs/labels,NOT EXECUTED,NOT_EXECUTED,no Power BI in env
+TC-ROP-01,manual ROP verification 10 products,10 rows,computed==manual,see docs file,PASS,docs/rop_manual_verification_10_skus.md
+TC-REPRO-01,reproducible seed 42,re-run,identical synthetic outputs,identical,PASS,

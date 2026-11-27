@@ -1,0 +1,2 @@
+po_id,po_number,product_id,warehouse_id,supplier_id,order_date,expected_receipt_date,receipt_date,ordered_qty,received_qty,po_status,data_source,is_synthetic
+PO00001,PO-2022-0001,P0002,WH001,SUP008,2022-08-09,2022-08-20,2022-08-08,173,0,ORDERED,synthetic,1

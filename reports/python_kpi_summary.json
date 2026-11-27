@@ -1,0 +1,32 @@
+{
+  "analysis_window": [
+    "2022-01-01",
+    "2024-01-01"
+  ],
+  "total_products": 20,
+  "total_warehouses": 20,
+  "total_suppliers": 8,
+  "total_sales_transactions": 73100,
+  "total_units_sold": 9975582,
+  "total_stock_quantity": 862403,
+  "total_on_order_qty": 24236,
+  "alert_counts": {
+    "HEALTHY": 238,
+    "WARNING_BELOW_ROP": 161
+  },
+  "products_requiring_replenishment_rows": 161,
+  "critical_zero_stock_rows": 0,
+  "warning_below_rop_rows": 161,
+  "no_demand_rows": 0,
+  "healthy_rows": 238,
+  "z_score": 1.65,
+  "grain": "product_id x warehouse_id",
+  "demand_window_days": 731,
+  "zero_sales_transactions": 360,
+  "purchase_orders": 71,
+  "sigma_status_counts": {
+    "OK": 399
+  },
+  "mean_lead_time_days": 8.75,
+  "note": "Numeric parity with Oracle SQL verified by tests where run; see reports/p15_testing. NOT a claim that Oracle was executed."
+}

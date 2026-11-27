@@ -1,0 +1,122 @@
+{
+  "run_timestamp_utc": "2026-11-27T10:14:08Z",
+  "original_kaggle_file": "data\\raw\\kaggle\\retail_store_inventory.csv",
+  "original_kaggle_rows": 73100,
+  "raw_kaggle_sha256_before": "c7b6019887d85e6bb311a76da72560463e6bf269bfadbe4b326fbff3b1000468",
+  "raw_kaggle_sha256_after": "c7b6019887d85e6bb311a76da72560463e6bf269bfadbe4b326fbff3b1000468",
+  "raw_kaggle_unmodified": true,
+  "database_engine": "none_at_integration_stage_csv_staging_for_oracle_pipeline_no_sqlite",
+  "combined_outputs": {
+    "combined_products_uncleaned.csv": [
+      20,
+      3,
+      0
+    ],
+    "combined_warehouses_uncleaned.csv": [
+      20,
+      8,
+      20
+    ],
+    "combined_suppliers_uncleaned.csv": [
+      8,
+      8,
+      8
+    ],
+    "combined_sales_uncleaned.csv": [
+      73100,
+      20,
+      0
+    ],
+    "combined_inventory_uncleaned.csv": [
+      400,
+      13,
+      400
+    ],
+    "combined_purchase_orders_uncleaned.csv": [
+      72,
+      13,
+      72
+    ]
+  },
+  "foreign_key_checks": [
+    {
+      "child_table": "combined_sales_uncleaned",
+      "fk_column": "product_id",
+      "parent_table": "combined_products_uncleaned",
+      "checked_rows": 73100,
+      "null_fks": 0,
+      "orphan_fks": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "combined_sales_uncleaned",
+      "fk_column": "warehouse_id",
+      "parent_table": "combined_warehouses_uncleaned",
+      "checked_rows": 73100,
+      "null_fks": 0,
+      "orphan_fks": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "combined_inventory_uncleaned",
+      "fk_column": "product_id",
+      "parent_table": "combined_products_uncleaned",
+      "checked_rows": 400,
+      "null_fks": 0,
+      "orphan_fks": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "combined_inventory_uncleaned",
+      "fk_column": "warehouse_id",
+      "parent_table": "combined_warehouses_uncleaned",
+      "checked_rows": 400,
+      "null_fks": 0,
+      "orphan_fks": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "combined_inventory_uncleaned",
+      "fk_column": "supplier_id",
+      "parent_table": "combined_suppliers_uncleaned",
+      "checked_rows": 400,
+      "null_fks": 0,
+      "orphan_fks": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "combined_purchase_orders_uncleaned",
+      "fk_column": "product_id",
+      "parent_table": "combined_products_uncleaned",
+      "checked_rows": 72,
+      "null_fks": 0,
+      "orphan_fks": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "combined_purchase_orders_uncleaned",
+      "fk_column": "warehouse_id",
+      "parent_table": "combined_warehouses_uncleaned",
+      "checked_rows": 72,
+      "null_fks": 0,
+      "orphan_fks": 0,
+      "status": "PASS"
+    },
+    {
+      "child_table": "combined_purchase_orders_uncleaned",
+      "fk_column": "supplier_id",
+      "parent_table": "combined_suppliers_uncleaned",
+      "checked_rows": 72,
+      "null_fks": 0,
+      "orphan_fks": 0,
+      "status": "PASS"
+    }
+  ],
+  "fk_all_passed": true,
+  "preserved_anomalies": {
+    "negative_current_stock": 1,
+    "missing_safety_stock": 1,
+    "po_receipt_before_order": 1,
+    "zero_sales_rows_preserved": 360
+  }
+}

@@ -1,0 +1,2 @@
+inventory_id,product_id,warehouse_id,supplier_id,snapshot_date,current_stock,on_order_qty,safety_stock,min_stock,max_stock,last_replenished_date,data_source,is_synthetic
+INV00001,P0001,WH001,SUP001,2024-01-01,-5,108,21.0,1,481,2023-11-15,synthetic,1

@@ -1,0 +1,40 @@
+{
+  "input_counts": {
+    "products": 20,
+    "warehouses": 20,
+    "suppliers": 8,
+    "sales": 73100,
+    "inventory": 400,
+    "purchase_orders": 72
+  },
+  "output_counts": {
+    "cleaned_products.csv": 20,
+    "cleaned_warehouses.csv": 20,
+    "cleaned_suppliers.csv": 8,
+    "cleaned_sales.csv": 73100,
+    "cleaned_inventory.csv": 399,
+    "cleaned_purchase_orders.csv": 71,
+    "dim_date.csv": 731
+  },
+  "quarantined": {
+    "inventory": [
+      {
+        "rule_id": "INV-03",
+        "rows": 1,
+        "file": "data\\quarantine\\inventory_INV-03.csv"
+      }
+    ],
+    "purchase_orders": [
+      {
+        "rule_id": "PO-03",
+        "rows": 1,
+        "file": "data\\quarantine\\purchase_orders_PO-03.csv"
+      }
+    ]
+  },
+  "notes": [
+    "sales: 360 zero-sales rows KEPT (units_sold=0 is valid; drives NO_DEMAND analysis)",
+    "inventory: 1 raw synthetic safety_stock NULL kept + flagged; safety stock is NOT sourced from it - computed SS = 1.65*sigma_D*sqrt(LT) in SQL/Python"
+  ],
+  "run_timestamp_utc": "2026-11-27T10:14:10Z"
+}

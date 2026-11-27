@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Oracle
+*.log
+*.lst
+*.bad
+*.dsc
+*.ctl.tmp
+tnsnames.ora.*
+wallet/
+oracle_credentials*
+
+# Secrets - never commit credentials
+.env
+*.env
+secrets.*
+*.pem
+*.key
+
+# Power BI local/temp artifacts (commit the final .pbix once actually built)
+*.pbix.tmp
+*.pbit.tmp
+~$*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temp
+*.tmp
+*.bak
+
+# Raw Kaggle source (original preserved on disk; licence NOT verified - see data/raw/kaggle/DOWNLOAD.md)
+# Re-enable committing these lines only after confirming the dataset licence permits redistribution.
+data/raw/kaggle/archive.zip
+data/raw/kaggle/retail_store_inventory.csv

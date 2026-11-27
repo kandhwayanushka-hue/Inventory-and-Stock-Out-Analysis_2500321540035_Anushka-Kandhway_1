@@ -1,0 +1,40 @@
+test_critical_zero_stock (test_inventory_calc.TestAlerts.test_critical_zero_stock) ... ok
+test_labels_exact (test_inventory_calc.TestAlerts.test_labels_exact) ... ok
+test_missing_rop_then_healthy_unless_other_conditions (test_inventory_calc.TestAlerts.test_missing_rop_then_healthy_unless_other_conditions) ... ok
+test_missing_values_raise (test_inventory_calc.TestAlerts.test_missing_values_raise) ... ok
+test_negative_stock_not_zero_label_but_flagged_invalid_upstream (test_inventory_calc.TestAlerts.test_negative_stock_not_zero_label_but_flagged_invalid_upstream) ... ok
+test_stock_above_rop (test_inventory_calc.TestAlerts.test_stock_above_rop) ... ok
+test_stock_at_rop_boundary_inclusive (test_inventory_calc.TestAlerts.test_stock_at_rop_boundary_inclusive) ... ok
+test_stock_below_rop (test_inventory_calc.TestAlerts.test_stock_below_rop) ... ok
+test_zero_demand_precedence_over_stock (test_inventory_calc.TestAlerts.test_zero_demand_precedence_over_stock) ... ok
+test_explicit_observed_days (test_inventory_calc.TestAvgDailyDemand.test_explicit_observed_days) ... ok
+test_missing_observed_days (test_inventory_calc.TestAvgDailyDemand.test_missing_observed_days) ... ok
+test_total_over_observed_days (test_inventory_calc.TestAvgDailyDemand.test_total_over_observed_days) ... ok
+test_zero_demand (test_inventory_calc.TestAvgDailyDemand.test_zero_demand) ... ok
+test_zero_sales_days_count_in_denominator (test_inventory_calc.TestAvgDailyDemand.test_zero_sales_days_count_in_denominator) ... ok
+test_duplicate_detection_semantics_documented (test_inventory_calc.TestDataQualityCases.test_duplicate_detection_semantics_documented) ... ok
+test_fewer_than_two_observations_sigma_status (test_inventory_calc.TestDataQualityCases.test_fewer_than_two_observations_sigma_status) ... ok
+test_formula_add_lt_ss (test_inventory_calc.TestReorderPoint.test_formula_add_lt_ss) ... ok
+test_missing_values (test_inventory_calc.TestReorderPoint.test_missing_values) ... ok
+test_unrounded_intermediate (test_inventory_calc.TestReorderPoint.test_unrounded_intermediate) ... ok
+test_zero_demand_rop_is_safety_stock_only_plus_zero (test_inventory_calc.TestReorderPoint.test_zero_demand_rop_is_safety_stock_only_plus_zero) ... ok
+test_calculation_not_rounded_before_rop (test_inventory_calc.TestRounding.test_calculation_not_rounded_before_rop) ... ok
+test_display_rounding_4dp_only_for_display (test_inventory_calc.TestRounding.test_display_rounding_4dp_only_for_display) ... ok
+test_formula_z_sigma_sqrt_lt (test_inventory_calc.TestSafetyStock.test_formula_z_sigma_sqrt_lt) ... ok
+test_missing_lead_time (test_inventory_calc.TestSafetyStock.test_missing_lead_time) ... ok
+test_missing_safety_stock_sigma_none (test_inventory_calc.TestSafetyStock.test_missing_safety_stock_sigma_none) ... ok
+test_no_lead_time_variability_assumption (test_inventory_calc.TestSafetyStock.test_no_lead_time_variability_assumption) ... ok
+test_zero_sigma (test_inventory_calc.TestSafetyStock.test_zero_sigma) ... ok
+test_all_zero_sales_days (test_inventory_calc.TestSampleStddev.test_all_zero_sales_days) ... ok
+test_ddof1_not_ddof0 (test_inventory_calc.TestSampleStddev.test_ddof1_not_ddof0) ... ok
+test_fewer_than_two_observations (test_inventory_calc.TestSampleStddev.test_fewer_than_two_observations) ... ok
+test_known_sample_value (test_inventory_calc.TestSampleStddev.test_known_sample_value) ... ok
+test_days_of_supply (test_inventory_calc.TestStockCover.test_days_of_supply) ... ok
+test_missing (test_inventory_calc.TestStockCover.test_missing) ... ok
+test_zero_demand_no_cover (test_inventory_calc.TestStockCover.test_zero_demand_no_cover) ... ok
+test_zero_stock (test_inventory_calc.TestStockCover.test_zero_stock) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.003s
+
+OK

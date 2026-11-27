@@ -1,0 +1,44 @@
+{
+  "seed": 42,
+  "raw_kaggle": "data\\raw\\kaggle\\retail_store_inventory.csv",
+  "raw_kaggle_sha256_before": "c7b6019887d85e6bb311a76da72560463e6bf269bfadbe4b326fbff3b1000468",
+  "raw_kaggle_sha256_after": "c7b6019887d85e6bb311a76da72560463e6bf269bfadbe4b326fbff3b1000468",
+  "raw_kaggle_unmodified": true,
+  "kaggle_products": 20,
+  "kaggle_store_region_combos": 20,
+  "kaggle_date_range": [
+    "2022-01-01",
+    "2024-01-01"
+  ],
+  "synthetic_suppliers": 8,
+  "synthetic_warehouses": 20,
+  "synthetic_inventory_rows": 400,
+  "synthetic_purchase_orders": 72,
+  "injected_raw_anomalies": {
+    "inventory_negative_stock": 1,
+    "inventory_missing_safety_stock": 1,
+    "purchase_order_receipt_before_order": 1
+  },
+  "product_supplier_assignment": {
+    "P0001": "SUP001",
+    "P0002": "SUP008",
+    "P0003": "SUP004",
+    "P0004": "SUP008",
+    "P0005": "SUP006",
+    "P0006": "SUP007",
+    "P0007": "SUP007",
+    "P0008": "SUP002",
+    "P0009": "SUP003",
+    "P0010": "SUP004",
+    "P0011": "SUP004",
+    "P0012": "SUP001",
+    "P0013": "SUP005",
+    "P0014": "SUP002",
+    "P0015": "SUP006",
+    "P0016": "SUP006",
+    "P0017": "SUP008",
+    "P0018": "SUP006",
+    "P0019": "SUP003",
+    "P0020": "SUP008"
+  }
+}
