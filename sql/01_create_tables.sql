@@ -13,7 +13,7 @@
 /* ---------- optional re-run helper (uncomment to drop first) ----------
 BEGIN
   FOR c IN (SELECT table_name FROM user_tables WHERE table_name IN
-              ('STOCK_ALERTS','PURCHASE_ORDERS','INVENTORY','SALES','SUPPLIERS',
+              ('ALERT_EXECUTION_LOG','STOCK_ALERTS','PURCHASE_ORDERS','INVENTORY','SALES','SUPPLIERS',
                'WAREHOUSES','PRODUCTS','DIM_DATE')) LOOP
     EXECUTE IMMEDIATE 'DROP TABLE '||c.table_name||' CASCADE CONSTRAINTS'
   END LOOP
@@ -148,6 +148,20 @@ CREATE TABLE stock_alerts (
     stock_cover_days NUMBER(18,4),
     lead_time_days NUMBER(5),
     needs_replenishment NUMBER(1),
+    recommended_order_qty NUMBER(12,0),
     generated_at   DATE          NOT NULL,
     generated_by   VARCHAR2(50)
+);
+
+/* ---------------- ALERT_EXECUTION_LOG (SRS FR15 PL/SQL batch audit) ---------------- */
+CREATE TABLE alert_execution_log (
+    log_id           NUMBER        NOT NULL,
+    run_id           VARCHAR2(50),
+    run_timestamp    DATE          DEFAULT SYSDATE NOT NULL,
+    target_snapshot_date DATE,
+    rows_processed   NUMBER(10,0),
+    alerts_upserted  NUMBER(10,0),
+    execution_status VARCHAR2(20)  NOT NULL,        -- SUCCESS / FAILED
+    error_code       VARCHAR2(20),
+    error_message    VARCHAR2(4000)
 );

@@ -66,3 +66,6 @@ ALTER TABLE stock_alerts ADD CONSTRAINT ck_alert_needs_replen  CHECK (needs_repl
 
 ALTER TABLE dim_date ADD CONSTRAINT ck_dim_weekend CHECK (is_weekend IN (0,1));
 ALTER TABLE dim_date ADD CONSTRAINT ck_dim_quarter CHECK (quarter BETWEEN 1 AND 4);
+
+ALTER TABLE alert_execution_log ADD CONSTRAINT pk_alert_exec_log PRIMARY KEY (log_id);
+ALTER TABLE alert_execution_log ADD CONSTRAINT ck_alert_exec_status CHECK (execution_status IN ('SUCCESS','FAILED'));

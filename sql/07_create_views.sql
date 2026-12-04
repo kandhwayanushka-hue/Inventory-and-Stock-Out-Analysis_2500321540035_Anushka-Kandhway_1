@@ -78,6 +78,7 @@ SELECT rop.product_id, rop.warehouse_id, rop.supplier_id, rop.snapshot_date,
        rop.total_units_sold, rop.observed_days, rop.demand_observations,
        rop.avg_daily_demand, rop.sigma_d, rop.sigma_status,
        rop.safety_stock, rop.reorder_point, rop.stock_cover_days,
+       GREATEST(0, CEIL(NVL(rop.reorder_point,0) + rop.avg_daily_demand*7 - (rop.current_stock + NVL(rop.on_order_qty,0)))) AS recommended_order_qty,
        CASE
            WHEN rop.avg_daily_demand = 0 THEN 'NO_DEMAND'
            WHEN rop.current_stock = 0 THEN 'CRITICAL_ZERO_STOCK'
@@ -95,7 +96,7 @@ FROM rop;
 /* flat stock-alert view (Power BI) */
 CREATE OR REPLACE VIEW v_stock_alerts AS
 SELECT product_id, warehouse_id, alert_type, current_stock,
-       avg_daily_demand, reorder_point, needs_replenishment
+       avg_daily_demand, reorder_point, needs_replenishment, recommended_order_qty
 FROM v_inventory_reorder;
 
 /* ---------------- simple Power BI views ---------------- */

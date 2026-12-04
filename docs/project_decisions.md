@@ -1,12 +1,12 @@
-# Project Decisions (locked) — single source for formulas + alerts + governance
+# Project Decisions (locked) â€” single source for formulas + alerts + governance
 
 Derived from the supplied ChatGPT/Gemini chats + Claude cross-review. These
 override any conflicting earlier wording. Consistent across **Python**,
 **Oracle SQL/PL/SQL**, **Power BI DAX**. (Full extraction: `docs/chat_analysis.md`.)
 
 ## Formulas (no intermediate rounding; store >= 4 dp; round only for display)
-- `SS  = 1.65 * sigma_D * sqrt(LT)` — safety stock. **Z = 1.65.**
-- `ROP = ADD * LT + SS` — reorder point. Units; `ROP = (ADD*LT)+SS`.
+- `SS  = 1.65 * sigma_D * sqrt(LT)` â€” safety stock. **Z = 1.65.**
+- `ROP = ADD * LT + SS` â€” reorder point. Units; `ROP = (ADD*LT)+SS`.
 - `ADD = total_units_sold / observed_days`; observed days = days with a sales
   record; **zero-sales days included in denominator**; **ADD=0 -> NO_DEMAND**.
 - `sigma_D` = **SAMPLE** stddev of daily units sold; zero-sales days included;
@@ -17,9 +17,7 @@ override any conflicting earlier wording. Consistent across **Python**,
   variability analysed separately; invalid/missing LT -> SS=0.
 - `stock_cover_days = current_stock / ADD`; **ADD=0 -> NULL (NO_DEMAND)**, not infinite.
 - Display rounding: 4 dp. Store unrounded.
-- `recommended_order_qty = MAX(0, ROP - current_stock + on_order... )`: for a
-  simple replenishment suggestion use `MAX(0, CEIL(ROP - current_stock))`;
-  alert itself is `needs_replenishment`; no silent auto-ordering. (Documented;
+- `recommended_order_qty` (SRS BR09): `MAX(0, CEIL(ROP + ADD*7 - (current_stock + on_order_qty)))`, CEIL, 7-day review, 0 for HEALTHY/NO_DEMAND; no silent auto-ordering (PL/SQL writes alerts, does not place orders).
   PL/SQL writes alerts only, does not place orders.)
 
 ## Alert precedence + exact labels (evaluated in this order)

@@ -12,3 +12,5 @@ CREATE SEQUENCE seq_alert_id
 CREATE SEQUENCE seq_sale_id START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE
 -- then load sales without sale_id and use seq_sale_id.NEXTVAL in the INSERT.
 */
+
+CREATE SEQUENCE seq_alert_log START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;
