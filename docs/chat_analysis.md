@@ -27,7 +27,7 @@ complete; consistent calcs across Python/SQL/Power BI; beginner-friendly;
 Lead Time + Safety Stock` -> `ROP = (Average Daily Demand * Lead Time) + Safety
 Stock [ROP = ADD * LT + SS]`. Nothing else in the user's file was changed.
 
-## 3. Phase roadmap extracted (P1–P18)
+## 3. Phase roadmap extracted (P1â€“P18)
 
 | Phase | Content |
 |---|---|
@@ -172,3 +172,6 @@ instructor prompts.
   exported-CSV mirror provided; `.pbix`/link/PDF are **INCOMPLETE**, not faked.
 - **Python IS executed**: pipeline runs end-to-end; **35 unit tests pass**;
   real numbers in `reports/`. NOT a claim of Oracle/Power BI execution.
+
+## Update: originals now added
+The user provided real artifacts; added verbatim to docs/originals/ (SRS v1, **SRS_Final_v2**, SRS review pdf/docx, P7 review docx, real P7, real data dictionary, real P4B report, supply-chain-data-set-metadata.json). My earlier P3_SRS_Final_v2/P7/data_dictionary/p4b remain **reconstructed**; originals take precedence; **not identical.** Reconciliation + conflicts + Kaggle status in docs/reconciliation_srs_v2.md. Note supply-chain-data-set-metadata.json = **different Kaggle dataset**, **CDLA-Sharing-1.0**, creator shiva iyer; NOT transferring to my etail_store_inventory.csv.

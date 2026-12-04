@@ -1,4 +1,4 @@
-# P18 — Final Project Audit (honest)
+# P18 â€” Final Project Audit (honest)
 
 Compare actual artifacts vs `project_context.md`, `docs/P3_SRS_Final_v2.md`, and
 the single consistent checklist. **No claim COMPLETE without evidence.** Statuses:
@@ -22,9 +22,9 @@ project-proposed labels; P11 Streamlit + P14 Excel **skipped**.)
 | P12 | Power BI dashboard | INCOMPLETE | `docs/P12*`, `powerbi/`, mirror CSVs; **Power BI NOT built; no PBIX** |
 | P13 | dashboard PDF + deployment | INCOMPLETE | `docs/P13*`; **no PDF/link; honest** |
 | P14 | Excel route | NOT APPLICABLE | skipped |
-| P15 | testing + results | INCOMPLETE→(see) | **Python PASS (35)** + evidence; `reports/p15_testing`; Oracle/Power BI NOT EXECUTED |
+| P15 | testing + results | INCOMPLETEâ†’(see) | **Python PASS (35)** + evidence; `reports/p15_testing`; Oracle/Power BI NOT EXECUTED |
 | P16 | README + data dictionary + user guide + ER | COMPLETE | `README.md`, `docs/*`, `docs/data_dictionary.md`, `docs/P7*`; user-guide section in README |
-| P17 | GitHub + demo + .gitignore + no secrets + reproducible | INCOMPLETE→(see) | repo connected + pushed; no secrets; raw-Kaggle gitignored (licence unknown); **demo script `docs/demo_script.md`**; verify remote |
+| P17 | GitHub + demo + .gitignore + no secrets + reproducible | INCOMPLETEâ†’(see) | repo connected + pushed; no secrets; raw-Kaggle gitignored (licence unknown); **demo script `docs/demo_script.md`**; verify remote |
 | P18 | final audit | COMPLETE (this doc) | honest |
 
 ## Missing / incomplete (prioritized work remaining)

@@ -1,4 +1,4 @@
-# Raw Kaggle source — provenance & re-download
+# Raw Kaggle source â€” provenance & re-download
 
 - **File:** `retail_store_inventory.csv` (73,100 rows; 15 columns; UTF-8; comma; ISO date `YYYY-MM-DD`)
 - **Source package:** `archive.zip` (original download, renamed only; contents untouched)
@@ -12,3 +12,5 @@
   to this folder, then confirm `SHA256SUMS` matches. Original is never modified by any script.
 - **Git:** this folder's raw originals are gitignored (licence unknown); only this
   note + `SHA256SUMS` are committed.
+
+**Related but SEPARATE Kaggle dataset:** docs/originals/supply-chain-data-set-metadata.json describes Kaggle supply chain data set (shivaiyer129, .xlsx, **CDLA-Sharing-1.0**). Its licence does NOT apply to this etail_store_inventory.csv. My dataset licence remains **UNKNOWN**; not invented.
