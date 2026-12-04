@@ -1,3 +1,4 @@
+
 /* ============================================================================
    P7/P8 - Oracle DDL (01_create_tables.sql)
    Inventory and Stock-Out Analysis - Oracle SQL/PLSQL. NOT SQLite / NOT MySQL.
@@ -67,7 +68,7 @@ CREATE TABLE suppliers (
     supplier_rating  NUMBER(3,2),
     data_source      VARCHAR2(20)  NOT NULL,
     is_synthetic     NUMBER(1)     NOT NULL,
-    lead_time_days_flag VARCHAR2(20) NOT NULL DEFAULT 'OK'  -- OK / INVALID
+    lead_time_days_flag VARCHAR2(20) DEFAULT 'OK' NOT NULL  -- OK / INVALID
 );
 
 /* ---------------- SALES (Kaggle + synthetic warehouse mapping) ---------------- */
@@ -110,7 +111,7 @@ CREATE TABLE inventory (
     last_replenished_date DATE,
     data_source    VARCHAR2(20) NOT NULL,
     is_synthetic   NUMBER(1)    NOT NULL,
-    safety_stock_source_flag VARCHAR2(30) NOT NULL DEFAULT 'OK'  -- OK / MISSING_SOURCE_VALUE
+    safety_stock_source_flag VARCHAR2(30) DEFAULT 'OK' NOT NULL  -- OK / MISSING_SOURCE_VALUE
 );
 
 /* ---------------- PURCHASE ORDERS (synthetic) ---------------- */

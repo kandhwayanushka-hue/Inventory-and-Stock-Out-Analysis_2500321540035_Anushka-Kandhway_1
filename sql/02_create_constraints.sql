@@ -1,4 +1,4 @@
-/* ============================================================================
+﻿/* ============================================================================
    P8 - Oracle constraints (02_create_constraints.sql)
    Run AFTER 01_create_tables.sql and data load order considerations.
    Primary keys, foreign keys, NOT NULL, UNIQUE, CHECK. NOT EXECUTED here.
