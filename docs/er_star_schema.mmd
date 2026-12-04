@@ -1,0 +1,15 @@
+%% My working schema (Mermaid; render to er_star_schema.png in Mermaid CLI/editor).
+%% SRS-v2 target UPPER_SNAKE_CASE DIM_*/FACT_*/INVENTORY_ALERTS/ALERT_EXECUTION_LOG/ +BRIDGE reconciliation.
+erDiagram
+    DIM_DATE ||--o{ SALES : sale_date
+    PRODUCTS ||--o{ SALES : product_id
+    WAREHOUSES ||--o{ SALES : warehouse_id
+    PRODUCTS ||--o{ INVENTORY : product_id
+    WAREHOUSES ||--o{ INVENTORY : warehouse_id
+    SUPPLIERS ||--o{ INVENTORY : supplier_id
+    PRODUCTS ||--o{ PURCHASE_ORDERS : product_id
+    WAREHOUSES ||--o{ PURCHASE_ORDERS : warehouse_id
+    SUPPLIERS ||--o{ PURCHASE_ORDERS : supplier_id
+    PRODUCTS ||--o{ STOCK_ALERTS : product_id
+    WAREHOUSES ||--o{ STOCK_ALERTS : warehouse_id
+    SUPPLIERS ||--o{ STOCK_ALERTS : supplier_id
