@@ -36,5 +36,5 @@
     "sales: 360 zero-sales rows KEPT (units_sold=0 is valid; drives NO_DEMAND analysis)",
     "inventory: 1 raw synthetic safety_stock NULL kept + flagged; safety stock is NOT sourced from it - computed SS = 1.65*sigma_D*sqrt(LT) in SQL/Python"
   ],
-  "run_timestamp_utc": "2026-11-27T10:14:10Z"
+  "run_timestamp_utc": "2026-12-04T03:24:26Z"
 }

@@ -1,4 +1,4 @@
-﻿/* ============================================================================
+/* ============================================================================
    P8 - Oracle constraints (02_create_constraints.sql)
    Run AFTER 01_create_tables.sql and data load order considerations.
    Primary keys, foreign keys, NOT NULL, UNIQUE, CHECK. NOT EXECUTED here.
@@ -36,7 +36,7 @@ ALTER TABLE stock_alerts    ADD CONSTRAINT fk_alert_product    FOREIGN KEY (prod
 ALTER TABLE stock_alerts    ADD CONSTRAINT fk_alert_warehouse  FOREIGN KEY (warehouse_id) REFERENCES warehouses(warehouse_id);
 ALTER TABLE stock_alerts    ADD CONSTRAINT fk_alert_supplier   FOREIGN KEY (supplier_id)  REFERENCES suppliers(supplier_id);
 
-/* ---------- CHECK constraints (business validity; mirrors P6 cleaning) ---------- */
+/* ---------- CHECK constraints (business validity mirrors P6 cleaning) ---------- */
 ALTER TABLE products   ADD CONSTRAINT ck_products_synth        CHECK (is_synthetic IN (0,1));
 ALTER TABLE warehouses ADD CONSTRAINT ck_wh_synth              CHECK (is_synthetic IN (0,1));
 ALTER TABLE suppliers  ADD CONSTRAINT ck_suppliers_synth       CHECK (is_synthetic IN (0,1));
@@ -44,13 +44,13 @@ ALTER TABLE suppliers  ADD CONSTRAINT ck_suppliers_leadtime    CHECK (lead_time_
 ALTER TABLE suppliers  ADD CONSTRAINT ck_suppliers_rating      CHECK (supplier_rating IS NULL OR supplier_rating BETWEEN 0 AND 5);
 ALTER TABLE suppliers  ADD CONSTRAINT ck_suppliers_lt_flag     CHECK (lead_time_days_flag IN ('OK','INVALID'));
 
-ALTER TABLE sales      ADD CONSTRAINT ck_sales_units_sold      CHECK (units_sold >= 0);          -- 0 allowed
+ALTER TABLE sales      ADD CONSTRAINT ck_sales_units_sold      CHECK (units_sold >= 0);
 ALTER TABLE sales      ADD CONSTRAINT ck_sales_units_ordered   CHECK (units_ordered IS NULL OR units_ordered >= 0);
 ALTER TABLE sales      ADD CONSTRAINT ck_sales_holiday         CHECK (holiday_promotion IS NULL OR holiday_promotion IN (0,1));
 ALTER TABLE sales      ADD CONSTRAINT ck_sales_synth           CHECK (is_synthetic IN (0,1));
 ALTER TABLE sales      ADD CONSTRAINT ck_sales_wh_synth        CHECK (warehouse_is_synthetic IN (0,1));
 
-ALTER TABLE inventory  ADD CONSTRAINT ck_inv_current_stock     CHECK (current_stock >= 0);       -- negative stock invalid
+ALTER TABLE inventory  ADD CONSTRAINT ck_inv_current_stock     CHECK (current_stock >= 0);
 ALTER TABLE inventory  ADD CONSTRAINT ck_inv_on_order          CHECK (on_order_qty >= 0);
 ALTER TABLE inventory  ADD CONSTRAINT ck_inv_minmax            CHECK (min_stock IS NULL OR max_stock IS NULL OR max_stock >= min_stock);
 ALTER TABLE inventory  ADD CONSTRAINT ck_inv_synth             CHECK (is_synthetic IN (0,1));

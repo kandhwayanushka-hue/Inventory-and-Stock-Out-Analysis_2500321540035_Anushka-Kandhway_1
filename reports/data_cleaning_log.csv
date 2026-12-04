@@ -1,38 +1,38 @@
 run_timestamp_utc,table_name,rule_id,rule_description,rows_affected,action
-2026-11-27T10:14:10Z,products,P-01,product_id NOT NULL,0,quarantine
-2026-11-27T10:14:10Z,products,P-02,product_id UNIQUE,0,quarantine
-2026-11-27T10:14:10Z,products,P-00,input 20 -> output 20,0,info
-2026-11-27T10:14:10Z,warehouses,W-01,warehouse_id NOT NULL,0,quarantine
-2026-11-27T10:14:10Z,warehouses,W-02,warehouse_id UNIQUE,0,quarantine
-2026-11-27T10:14:10Z,warehouses,W-00,input 20 -> output 20,0,info
-2026-11-27T10:14:10Z,suppliers,S-01,supplier_id NOT NULL,0,quarantine
-2026-11-27T10:14:10Z,suppliers,S-02,supplier_id UNIQUE,0,quarantine
-2026-11-27T10:14:10Z,suppliers,S-00,input 8 -> output 8,0,info
-2026-11-27T10:14:10Z,sales,SAL-02,sale_date invalid/unparseable,0,quarantine
-2026-11-27T10:14:10Z,sales,SAL-03,units_sold NULL,0,quarantine
-2026-11-27T10:14:10Z,sales,SAL-04,units_sold < 0,0,quarantine
-2026-11-27T10:14:10Z,sales,SAL-05,orphan product_id,0,quarantine
-2026-11-27T10:14:10Z,sales,SAL-06,orphan warehouse_id,0,quarantine
-2026-11-27T10:14:10Z,sales,SAL-07,warehouse_id NULL,0,quarantine
-2026-11-27T10:14:10Z,sales,SAL-01,exact duplicate row (keep first),0,quarantine
-2026-11-27T10:14:10Z,sales,SAL-08,units_sold = 0 kept (valid; NO_DEMAND analysis),360,keep
-2026-11-27T10:14:10Z,sales,SAL-00,input 73100 -> output 73100,0,info
-2026-11-27T10:14:10Z,inventory,INV-01,inventory_id NULL,0,quarantine
-2026-11-27T10:14:10Z,inventory,INV-02,current_stock NULL,0,quarantine
-2026-11-27T10:14:10Z,inventory,INV-03,current_stock < 0,1,quarantine
-2026-11-27T10:14:10Z,inventory,INV-04,orphan product_id,0,quarantine
-2026-11-27T10:14:10Z,inventory,INV-05,orphan warehouse_id,0,quarantine
-2026-11-27T10:14:10Z,inventory,INV-06,orphan supplier_id,0,quarantine
-2026-11-27T10:14:10Z,inventory,INV-07,inventory_id UNIQUE,0,quarantine
-2026-11-27T10:14:10Z,inventory,INV-08,synthetic safety_stock NULL kept (informational only; computed SS recomputed from sales),1,keep+flag
-2026-11-27T10:14:10Z,inventory,INV-00,input 400 -> output 399,0,info
-2026-11-27T10:14:10Z,purchase_orders,PO-01,po_id NULL,0,quarantine
-2026-11-27T10:14:10Z,purchase_orders,PO-02,order_date invalid/NULL,0,quarantine
-2026-11-27T10:14:10Z,purchase_orders,PO-03,receipt_date < order_date,1,quarantine
-2026-11-27T10:14:10Z,purchase_orders,PO-04,ordered_qty NULL or <= 0,0,quarantine
-2026-11-27T10:14:10Z,purchase_orders,PO-05,received_qty NULL or < 0,0,quarantine
-2026-11-27T10:14:10Z,purchase_orders,PO-06,received_qty > ordered_qty,0,quarantine
-2026-11-27T10:14:10Z,purchase_orders,PO-07,orphan product_id,0,quarantine
-2026-11-27T10:14:10Z,purchase_orders,PO-08,orphan warehouse_id,0,quarantine
-2026-11-27T10:14:10Z,purchase_orders,PO-09,orphan supplier_id,0,quarantine
-2026-11-27T10:14:10Z,purchase_orders,PO-00,input 72 -> output 71,0,info
+2026-12-04T03:24:26Z,products,P-01,product_id NOT NULL,0,quarantine
+2026-12-04T03:24:26Z,products,P-02,product_id UNIQUE,0,quarantine
+2026-12-04T03:24:26Z,products,P-00,input 20 -> output 20,0,info
+2026-12-04T03:24:26Z,warehouses,W-01,warehouse_id NOT NULL,0,quarantine
+2026-12-04T03:24:26Z,warehouses,W-02,warehouse_id UNIQUE,0,quarantine
+2026-12-04T03:24:26Z,warehouses,W-00,input 20 -> output 20,0,info
+2026-12-04T03:24:26Z,suppliers,S-01,supplier_id NOT NULL,0,quarantine
+2026-12-04T03:24:26Z,suppliers,S-02,supplier_id UNIQUE,0,quarantine
+2026-12-04T03:24:26Z,suppliers,S-00,input 8 -> output 8,0,info
+2026-12-04T03:24:26Z,sales,SAL-02,sale_date invalid/unparseable,0,quarantine
+2026-12-04T03:24:26Z,sales,SAL-03,units_sold NULL,0,quarantine
+2026-12-04T03:24:26Z,sales,SAL-04,units_sold < 0,0,quarantine
+2026-12-04T03:24:26Z,sales,SAL-05,orphan product_id,0,quarantine
+2026-12-04T03:24:26Z,sales,SAL-06,orphan warehouse_id,0,quarantine
+2026-12-04T03:24:26Z,sales,SAL-07,warehouse_id NULL,0,quarantine
+2026-12-04T03:24:26Z,sales,SAL-01,exact duplicate row (keep first),0,quarantine
+2026-12-04T03:24:26Z,sales,SAL-08,units_sold = 0 kept (valid; NO_DEMAND analysis),360,keep
+2026-12-04T03:24:26Z,sales,SAL-00,input 73100 -> output 73100,0,info
+2026-12-04T03:24:26Z,inventory,INV-01,inventory_id NULL,0,quarantine
+2026-12-04T03:24:26Z,inventory,INV-02,current_stock NULL,0,quarantine
+2026-12-04T03:24:26Z,inventory,INV-03,current_stock < 0,1,quarantine
+2026-12-04T03:24:26Z,inventory,INV-04,orphan product_id,0,quarantine
+2026-12-04T03:24:26Z,inventory,INV-05,orphan warehouse_id,0,quarantine
+2026-12-04T03:24:26Z,inventory,INV-06,orphan supplier_id,0,quarantine
+2026-12-04T03:24:26Z,inventory,INV-07,inventory_id UNIQUE,0,quarantine
+2026-12-04T03:24:26Z,inventory,INV-08,synthetic safety_stock NULL kept (informational only; computed SS recomputed from sales),1,keep+flag
+2026-12-04T03:24:26Z,inventory,INV-00,input 400 -> output 399,0,info
+2026-12-04T03:24:26Z,purchase_orders,PO-01,po_id NULL,0,quarantine
+2026-12-04T03:24:26Z,purchase_orders,PO-02,order_date invalid/NULL,0,quarantine
+2026-12-04T03:24:26Z,purchase_orders,PO-03,receipt_date < order_date,1,quarantine
+2026-12-04T03:24:26Z,purchase_orders,PO-04,ordered_qty NULL or <= 0,0,quarantine
+2026-12-04T03:24:26Z,purchase_orders,PO-05,received_qty NULL or < 0,0,quarantine
+2026-12-04T03:24:26Z,purchase_orders,PO-06,received_qty > ordered_qty,0,quarantine
+2026-12-04T03:24:26Z,purchase_orders,PO-07,orphan product_id,0,quarantine
+2026-12-04T03:24:26Z,purchase_orders,PO-08,orphan warehouse_id,0,quarantine
+2026-12-04T03:24:26Z,purchase_orders,PO-09,orphan supplier_id,0,quarantine
+2026-12-04T03:24:26Z,purchase_orders,PO-00,input 72 -> output 71,0,info

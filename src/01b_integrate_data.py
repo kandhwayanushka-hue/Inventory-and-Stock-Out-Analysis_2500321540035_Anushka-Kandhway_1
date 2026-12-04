@@ -119,12 +119,12 @@ def main() -> None:
         po[c] = pd.to_numeric(po[c], errors="coerce")
 
     # ---------------- write combined UNCLEANED staging ----------------
-    products.to_csv(COMBINED_DIR / "combined_products_uncleaned.csv", index=False)
-    warehouses.to_csv(COMBINED_DIR / "combined_warehouses_uncleaned.csv", index=False)
-    suppliers.to_csv(COMBINED_DIR / "combined_suppliers_uncleaned.csv", index=False)
-    combined_sales.to_csv(COMBINED_DIR / "combined_sales_uncleaned.csv", index=False)
-    inv.to_csv(COMBINED_DIR / "combined_inventory_uncleaned.csv", index=False)
-    po.to_csv(COMBINED_DIR / "combined_purchase_orders_uncleaned.csv", index=False)
+    products.to_csv(COMBINED_DIR / "combined_products_uncleaned.csv", index=False, lineterminator="\n")
+    warehouses.to_csv(COMBINED_DIR / "combined_warehouses_uncleaned.csv", index=False, lineterminator="\n")
+    suppliers.to_csv(COMBINED_DIR / "combined_suppliers_uncleaned.csv", index=False, lineterminator="\n")
+    combined_sales.to_csv(COMBINED_DIR / "combined_sales_uncleaned.csv", index=False, lineterminator="\n")
+    inv.to_csv(COMBINED_DIR / "combined_inventory_uncleaned.csv", index=False, lineterminator="\n")
+    po.to_csv(COMBINED_DIR / "combined_purchase_orders_uncleaned.csv", index=False, lineterminator="\n")
 
     raw_after = sha256_of_file(RAW_KAGGLE)
     assert raw_before == raw_after, "Raw Kaggle file changed!"

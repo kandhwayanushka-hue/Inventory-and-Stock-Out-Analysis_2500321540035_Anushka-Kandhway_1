@@ -9,7 +9,7 @@
      @sql/02_create_constraints.sql -> @sql/03_create_sequences.sql
    Load ORDER: parents before children:
      dim_date -> products -> warehouses -> suppliers -> sales -> inventory -> purchase_orders
-   Do NOT load quarantined rows (data/quarantine/); raw + *_uncleaned NOT loaded.
+   Do NOT load quarantined rows (data/quarantine/) raw + *_uncleaned NOT loaded.
    Credentials are NEVER in this repo. NOT executed in this environment.
 
    -------------------------------------------------------------------------
@@ -18,8 +18,8 @@
    For each table (load order above):
      1. Right-click table -> Data -> Import Data...
      2. Choose matching data/cleaned/*.csv
-     3. Confirm column mapping (CSV headers match table columns; SKIP header row)
-     4. Date format YYYY-MM-DD ; decimal '.' ; UTF-8 ; empty -> NULL
+     3. Confirm column mapping (CSV headers match table columns SKIP header row)
+     4. Date format YYYY-MM-DD  decimal '.'  UTF-8  empty -> NULL
      5. Finish. Then @sql/05_verify_data.sql
    CSV -> table map:
      data/cleaned/dim_date.csv -> dim_date
@@ -38,8 +38,8 @@
      Unix   : sh sql/load/load_all.sh
    Set NLS_DATE_FORMAT=YYYY-MM-DD, NLS_LANG=AMERICAN_AMERICA.AL32UTF8.
    sqlldr userid=USER/PASS@TNS control=sql/load/sales.ctl log=... bad=...
-   Check *.log + *.bad. Credentials from env; never hardcoded.
-   (Nullable fields use NULLIF ...=BLANKS in the .ctl; e.g. receipt_date,
+   Check *.log + *.bad. Credentials from env never hardcoded.
+   (Nullable fields use NULLIF ...=BLANKS in the .ctl e.g. receipt_date,
     safety_stock. inventory `safety_stock` raw NULL allowed.)
    ============================================================================ */
 
@@ -48,4 +48,4 @@
 /* Then create views + run PL/SQL: */
 -- @sql/07_create_views.sql
 -- @sql/08_stock_alert_procedure.sql
--- EXEC sp_generate_stock_alerts;
+-- EXEC sp_generate_stock_alerts

@@ -3,8 +3,8 @@
    Reads v_inventory_reorder, applies the LOCKED alert precedence, populates
    stock_alerts. Idempotent per run_id. Exception handling + rollback.
    Run AFTER 07_create_views.sql. NOT EXECUTED in this environment.
-   Exec:  EXEC sp_generate_stock_alerts;            -- new run id = SYSDATE
-          EXEC sp_generate_stock_alerts('MY_RUN');  -- explicit run id
+   Exec:  EXEC sp_generate_stock_alerts            -- new run id = SYSDATE
+          EXEC sp_generate_stock_alerts('MY_RUN')  -- explicit run id
    ============================================================================ */
 
 CREATE OR REPLACE PROCEDURE sp_generate_stock_alerts (
@@ -65,7 +65,7 @@ END sp_generate_stock_alerts;
 /
 
 /* grants (adjust to your Power BI read user):
-GRANT SELECT ON v_inventory_reorder TO pbi_read;
-GRANT SELECT ON v_stock_alerts TO pbi_read;
-GRANT SELECT ON stock_alerts TO pbi_read;
+GRANT SELECT ON v_inventory_reorder TO pbi_read
+GRANT SELECT ON v_stock_alerts TO pbi_read
+GRANT SELECT ON stock_alerts TO pbi_read
 */

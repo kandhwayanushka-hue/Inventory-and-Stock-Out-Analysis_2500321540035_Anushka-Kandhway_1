@@ -80,7 +80,7 @@ def main() -> None:
             "is_synthetic": 1,
         }
     )
-    suppliers.to_csv(OUT_DIR / "synthetic_suppliers.csv", index=False)
+    suppliers.to_csv(OUT_DIR / "synthetic_suppliers.csv", index=False, lineterminator="\n")
 
     # ---------------- warehouses (20 synthetic, 1:1 store x region) ----------------
     cities = ["Bengaluru", "Mumbai", "Delhi", "Chennai", "Hyderabad", "Pune", "Kolkata", "Ahmedabad"]
@@ -96,7 +96,7 @@ def main() -> None:
             "is_synthetic": 1,
         }
     )
-    warehouses.to_csv(OUT_DIR / "synthetic_warehouses.csv", index=False)
+    warehouses.to_csv(OUT_DIR / "synthetic_warehouses.csv", index=False, lineterminator="\n")
 
     # product -> supplier assignment (deterministic given seed)
     product_supplier = {p: f"SUP{int(i) + 1:03d}" for p, i in zip(products, rng.integers(0, 8, size=len(products)))}
@@ -156,7 +156,7 @@ def main() -> None:
     # ---- inject raw anomalies (preserved downstream, never silently deleted) ----
     inventory.loc[inventory.index[0], "current_stock"] = -5                    # negative stock
     inventory.loc[inventory.index[1], "safety_stock"] = np.nan                 # missing safety stock
-    inventory.to_csv(OUT_DIR / "synthetic_inventory.csv", index=False)
+    inventory.to_csv(OUT_DIR / "synthetic_inventory.csv", index=False, lineterminator="\n")
 
     # ---------------- purchase orders (72 synthetic) ----------------
     po_rows = []
@@ -192,7 +192,7 @@ def main() -> None:
     # ---- inject raw anomaly: receipt before order (preserved downstream) ----
     first_order = pd.to_datetime(purchase_orders.loc[0, "order_date"]).date()
     purchase_orders.loc[0, "receipt_date"] = (first_order - timedelta(days=1)).isoformat()
-    purchase_orders.to_csv(OUT_DIR / "synthetic_purchase_orders.csv", index=False)
+    purchase_orders.to_csv(OUT_DIR / "synthetic_purchase_orders.csv", index=False, lineterminator="\n")
 
     meta = {
         "seed": SEED,

@@ -4,35 +4,35 @@
      - SQL analysis (06_analysis_queries.sql)
      - PL/SQL stock alerts (08_stock_alert_procedure.sql)
      - Power BI: cleaned CSV exports from these views, IMPORT MODE.
-       (locked; snapshot/import workflow - NOT a live Oracle connection;
+       (locked snapshot/import workflow - NOT a live Oracle connection
         no gateway. Column names match the Python mirror exports.)
    -------------------------------------------------------------------------
-   FORMULAS (locked; identical in Python src/inventory_calc.py + Power BI DAX):
+   FORMULAS (locked identical in Python src/inventory_calc.py + Power BI DAX):
      ADD (avg_daily_demand) = total_units_sold / observed_days
-       observed days = days with a sales record; ZERO-SALES DAYS INCLUDED;
+       observed days = days with a sales record ZERO-SALES DAYS INCLUDED
        NO_DEMAND when ADD = 0.
-     sigma_D = SAMPLE stddev of daily units sold (STDDEV_SAMP; ddof=1);
-       zero-sales days included; N < 2 -> NULL + sigma_status='INSUFFICIENT_DATA';
+     sigma_D = SAMPLE stddev of daily units sold (STDDEV_SAMP ddof=1)
+       zero-sales days included N < 2 -> NULL + sigma_status='INSUFFICIENT_DATA'
        sigma treated as 0 downstream.
-     SS  = 1.65 * sigma_D * SQRT(LT) ; LT = supplier.lead_time_days (days);
-       fixed-LT assumption; lead-time VARIABILITY NOT modelled inside SS;
-       invalid/missing LT -> SS=0; stored UNROUNDED; round only for display.
+     SS  = 1.65 * sigma_D * SQRT(LT)  LT = supplier.lead_time_days (days)
+       fixed-LT assumption lead-time VARIABILITY NOT modelled inside SS
+       invalid/missing LT -> SS=0 stored UNROUNDED round only for display.
      ROP = ADD * LT + SS
-     stock_cover_days = current_stock / ADD ; ADD=0 -> NULL (NO_DEMAND)
+     stock_cover_days = current_stock / ADD  ADD=0 -> NULL (NO_DEMAND)
    ALERT PRECEDENCE (exact labels):
-     ADD=0 -> NO_DEMAND ; ADD>0 AND current_stock=0 -> CRITICAL_ZERO_STOCK ;
-     ADD>0 AND current_stock <= ROP -> WARNING_BELOW_ROP ; else HEALTHY.
+     ADD=0 -> NO_DEMAND  ADD>0 AND current_stock=0 -> CRITICAL_ZERO_STOCK 
+     ADD>0 AND current_stock <= ROP -> WARNING_BELOW_ROP  else HEALTHY.
    NOTE: Oracle reserved word ADD -> column avg_daily_demand.
-   NOT EXECUTED in this environment; verify in Oracle SQL Developer.
+   NOT EXECUTED in this environment verify in Oracle SQL Developer.
    ============================================================================ */
 
-/* daily demand per product x warehouse; explicit units_sold=0 rows KEPT (0); days with NO sales record are not counted as observed; observed_days = days with a record */
+/* daily demand per product x warehouse explicit units_sold=0 rows KEPT (0) days with NO sales record are not counted as observed observed_days = days with a record */
 CREATE OR REPLACE VIEW v_daily_demand AS
 SELECT s.product_id, s.warehouse_id, s.sale_date, SUM(s.units_sold) AS units_sold
 FROM sales s
 GROUP BY s.product_id, s.warehouse_id, s.sale_date;
 
-/* core reorder-point + alert view; GRAIN product_id x warehouse_id */
+/* core reorder-point + alert view GRAIN product_id x warehouse_id */
 CREATE OR REPLACE VIEW v_inventory_reorder AS
 WITH demand AS (
     SELECT d.product_id, d.warehouse_id,

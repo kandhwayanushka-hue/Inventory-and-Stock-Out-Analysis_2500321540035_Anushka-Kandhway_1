@@ -200,7 +200,7 @@ def main() -> None:
     dim_date["day_name"] = days.day_name()
     dim_date["day_of_week"] = days.dayofweek + 1
     dim_date["is_weekend"] = (days.dayofweek >= 5).astype(int)
-    dim_date["week_of_year"] = days.isocalendar().week.astype(int)
+    dim_date["week_of_year"] = days.isocalendar().week.astype(int).to_numpy()
     dim_date["month"] = days.month
     dim_date["month_name"] = days.month_name()
     dim_date["month_start_date"] = days.to_period("M").start_time.strftime("%Y-%m-%d")
@@ -218,7 +218,7 @@ def main() -> None:
         "dim_date.csv": dim_date,
     }
     for fname, df in out.items():
-        df.to_csv(CLEANED / fname, index=False)
+        df.to_csv(CLEANED / fname, index=False, lineterminator="\n")
         quality["output_counts"][fname] = len(df)
 
     pd.DataFrame(cleaning_log, columns=LOG_COLUMNS).to_csv(REPORTS / "data_cleaning_log.csv", index=False)

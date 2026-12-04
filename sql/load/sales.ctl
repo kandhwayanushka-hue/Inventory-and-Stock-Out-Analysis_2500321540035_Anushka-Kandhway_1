@@ -1,6 +1,5 @@
 LOAD DATA
 INFILE 'data/cleaned/cleaned_sales.csv'
-SKIP 1
 APPEND INTO TABLE sales
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' TRAILING NULLCOLS
 ( sale_id, sale_date DATE "YYYY-MM-DD", store_id, product_id, category, region,

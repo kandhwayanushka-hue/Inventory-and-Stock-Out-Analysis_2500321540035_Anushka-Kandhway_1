@@ -1,7 +1,7 @@
 /* ============================================================================
    00 - Safe DROP (re-runnable). Run FIRST if you are rebuilding from scratch.
-   Drops views + procedure + sequence + tables; ignores "does not exist".
-   Children before parents; CASCADE CONSTRAINTS removes FKs.
+   Drops views + procedure + sequence + tables ignores "does not exist".
+   Children before parents CASCADE CONSTRAINTS removes FKs.
    ORA-02449/ORA-00942 etc. swallowed. NOT destructive to CSV source data.
    ============================================================================ */
 SET SERVEROUTPUT ON
@@ -15,7 +15,7 @@ BEGIN
   BEGIN EXECUTE IMMEDIATE 'DROP PROCEDURE sp_generate_stock_alerts'; EXCEPTION WHEN OTHERS THEN NULL; END;
   -- sequence
   BEGIN EXECUTE IMMEDIATE 'DROP SEQUENCE seq_alert_id'; EXCEPTION WHEN OTHERS THEN NULL; END;
-  -- tables: children first, then parents; CASCADE CONSTRAINTS anyway
+  -- tables: children first, then parents CASCADE CONSTRAINTS anyway
   FOR t IN (SELECT table_name FROM user_tables WHERE table_name IN (
               'STOCK_ALERTS','PURCHASE_ORDERS','INVENTORY','SALES','SUPPLIERS',
               'WAREHOUSES','PRODUCTS','DIM_DATE')) LOOP
@@ -36,6 +36,6 @@ END;
    @sql/05_verify_data.sql
    @sql/07_create_views.sql
    @sql/08_stock_alert_procedure.sql
-   EXEC sp_generate_stock_alerts;
+   EXEC sp_generate_stock_alerts
    @sql/06_analysis_queries.sql
 */

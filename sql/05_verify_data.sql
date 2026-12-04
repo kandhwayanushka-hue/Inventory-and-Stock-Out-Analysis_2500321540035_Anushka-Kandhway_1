@@ -1,7 +1,7 @@
 /* ============================================================================
    P8/P10 - Verification queries (05_verify_data.sql)
    Row counts vs expected, NULL checks, FK orphan checks, duplicate checks,
-   MINUS cross-checks. NOT EXECUTED here; run in Oracle SQL Developer.
+   MINUS cross-checks. NOT EXECUTED here run in Oracle SQL Developer.
    Expected counts from THIS repo's pipeline (reports/p4b + p6):
      dim_date 731 | products 20 | warehouses 20 | suppliers 8 |
      sales 73100 | inventory 399 | purchase_orders 71
@@ -17,7 +17,7 @@ UNION ALL SELECT 'sales', COUNT(*) FROM sales
 UNION ALL SELECT 'inventory', COUNT(*) FROM inventory
 UNION ALL SELECT 'purchase_orders', COUNT(*) FROM purchase_orders
 UNION ALL SELECT 'stock_alerts', COUNT(*) FROM stock_alerts
-ORDER BY tbl;
+ORDER BY 1;
 
 /* ---- NULL checks on required columns ---- */
 SELECT 'sales.product_id' chk, COUNT(*) FROM sales WHERE product_id IS NULL
@@ -68,7 +68,7 @@ SELECT sale_date, store_id, product_id, warehouse_id, COUNT(*)
 /* ---- MINUS cross-check: sales in table vs expected natural keys from source ----
 SELECT sale_date, store_id, product_id, warehouse_id FROM sales
 MINUS
-SELECT sale_date, store_id, product_id, warehouse_id FROM sales;   -- self-check placeholder
+SELECT sale_date, store_id, product_id, warehouse_id FROM sales   -- self-check placeholder
 */
 
 /* ---- zero-sales sanity (expected 360 in this dataset) ---- */

@@ -1,6 +1,5 @@
 LOAD DATA
 INFILE 'data/cleaned/cleaned_inventory.csv'
-SKIP 1
 APPEND INTO TABLE inventory
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' TRAILING NULLCOLS
 ( inventory_id, product_id, warehouse_id, supplier_id, snapshot_date DATE "YYYY-MM-DD",

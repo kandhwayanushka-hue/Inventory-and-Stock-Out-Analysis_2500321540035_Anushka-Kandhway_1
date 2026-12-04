@@ -1,6 +1,6 @@
 # Phase 4B (P4B) — Data Integration Summary Report (Uncleaned Staging)
 
-- **Run Timestamp (UTC):** `2026-11-27T10:14:08Z`
+- **Run Timestamp (UTC):** `2026-12-04T03:24:24Z`
 - **Original Kaggle File:** `data/raw/kaggle/retail_store_inventory.csv` (`73100` rows, **unmodified**)
 - **Raw Kaggle SHA-256 Verified:** `c7b6019887d85e6bb311a76da72560463e6bf269bfadbe4b326fbff3b1000468` (Before == After: `True`)
 - **Database Engine:** None at integration stage (CSV staging for Oracle SQL/PLSQL pipeline; **no SQLite used**)

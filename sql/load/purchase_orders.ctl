@@ -1,6 +1,5 @@
 LOAD DATA
 INFILE 'data/cleaned/cleaned_purchase_orders.csv'
-SKIP 1
 APPEND INTO TABLE purchase_orders
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' TRAILING NULLCOLS
 ( po_id, po_number, product_id, warehouse_id, supplier_id,

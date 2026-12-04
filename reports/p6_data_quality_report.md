@@ -1,6 +1,6 @@
 # P6 — Data Quality Report
 
-- Run (UTC): `2026-11-27T10:14:10Z`
+- Run (UTC): `2026-12-04T03:24:26Z`
 
 Cleaning rules: `docs/P6_cleaning_rules.md`. Original raw + uncleaned staging untouched. Invalid rows are QUARANTINED to `data/quarantine/`, never silently deleted. Every action is in `reports/data_cleaning_log.csv`.
 

@@ -5,8 +5,8 @@
    Run order: 01_create_tables.sql -> 02_create_constraints.sql ->
               03_create_sequences.sql -> 04_load_data.sql -> 05_verify_data.sql
    NOT EXECUTED in this environment (no Oracle server). Provide expected-results
-   notes in comments; verify in Oracle SQL Developer before marking P8 complete.
-   Naming: lower_snake_case; Oracle folds unquoted identifiers to upper - fine.
+   notes in comments verify in Oracle SQL Developer before marking P8 complete.
+   Naming: lower_snake_case Oracle folds unquoted identifiers to upper - fine.
    ADD is an Oracle reserved word -> column is named avg_daily_demand.
    ============================================================================ */
 
@@ -15,13 +15,13 @@ BEGIN
   FOR c IN (SELECT table_name FROM user_tables WHERE table_name IN
               ('STOCK_ALERTS','PURCHASE_ORDERS','INVENTORY','SALES','SUPPLIERS',
                'WAREHOUSES','PRODUCTS','DIM_DATE')) LOOP
-    EXECUTE IMMEDIATE 'DROP TABLE '||c.table_name||' CASCADE CONSTRAINTS';
-  END LOOP;
-END;
+    EXECUTE IMMEDIATE 'DROP TABLE '||c.table_name||' CASCADE CONSTRAINTS'
+  END LOOP
+END
 /
 */
 
-/* ---------------- DIM_DATE (date dimension; included: sales are date-driven) ---------------- */
+/* ---------------- DIM_DATE (date dimension included: sales are date-driven) ---------------- */
 CREATE TABLE dim_date (
     date_id          NUMBER(8)    NOT NULL,          -- YYYYMMDD
     full_date        DATE         NOT NULL,
@@ -43,7 +43,7 @@ CREATE TABLE products (
     data_source  VARCHAR2(20) NOT NULL,              -- kaggle / synthetic
     is_synthetic NUMBER(1)    NOT NULL
 );
-/* NOTE: source has no stable product name/category/price per product; those are
+/* NOTE: source has no stable product name/category/price per product those are
    transaction-level in `sales`. Nothing invented. */
 
 /* ---------------- WAREHOUSES (synthetic) ---------------- */
@@ -62,7 +62,7 @@ CREATE TABLE warehouses (
 CREATE TABLE suppliers (
     supplier_id      VARCHAR2(20)  NOT NULL,         -- SUP001..SUP008
     supplier_name    VARCHAR2(100) NOT NULL,
-    lead_time_days   NUMBER(5)     NOT NULL,         -- LT in days; fixed-LT SS assumption
+    lead_time_days   NUMBER(5)     NOT NULL,         -- LT in days fixed-LT SS assumption
     contact_email    VARCHAR2(120),
     payment_terms_days NUMBER(5),
     supplier_rating  NUMBER(3,2),
@@ -73,7 +73,7 @@ CREATE TABLE suppliers (
 
 /* ---------------- SALES (Kaggle + synthetic warehouse mapping) ---------------- */
 CREATE TABLE sales (
-    sale_id        VARCHAR2(20)  NOT NULL,           -- surrogate (documented; added at integration)
+    sale_id        VARCHAR2(20)  NOT NULL,           -- surrogate (documented added at integration)
     sale_date      DATE          NOT NULL,
     store_id       VARCHAR2(20)  NOT NULL,
     product_id     VARCHAR2(20)  NOT NULL,           -- FK products
@@ -81,7 +81,7 @@ CREATE TABLE sales (
     region         VARCHAR2(30)  NOT NULL,
     warehouse_id   VARCHAR2(20)  NOT NULL,           -- FK warehouses (synthetic assignment)
     inventory_level NUMBER(12),
-    units_sold     NUMBER(10)    NOT NULL,           -- 0 allowed (zero-sales day); <0 invalid
+    units_sold     NUMBER(10)    NOT NULL,           -- 0 allowed (zero-sales day) <0 invalid
     units_ordered  NUMBER(10),
     demand_forecast NUMBER(12,4),
     price          NUMBER(12,4),
@@ -95,16 +95,16 @@ CREATE TABLE sales (
     warehouse_is_synthetic NUMBER(1) NOT NULL        -- warehouse attr synthetic: 1
 );
 
-/* ---------------- INVENTORY (synthetic snapshot; grain product x warehouse) ---------------- */
+/* ---------------- INVENTORY (synthetic snapshot grain product x warehouse) ---------------- */
 CREATE TABLE inventory (
     inventory_id   VARCHAR2(20) NOT NULL,
     product_id     VARCHAR2(20) NOT NULL,            -- FK products
     warehouse_id   VARCHAR2(20) NOT NULL,            -- FK warehouses
     supplier_id    VARCHAR2(20) NOT NULL,            -- FK suppliers
     snapshot_date  DATE         NOT NULL,
-    current_stock  NUMBER(12)   NOT NULL,            -- 0 allowed; <0 invalid (quarantined + CHECK)
+    current_stock  NUMBER(12)   NOT NULL,            -- 0 allowed <0 invalid (quarantined + CHECK)
     on_order_qty   NUMBER(12)   DEFAULT 0 NOT NULL,
-    safety_stock   NUMBER(12,4),                     -- raw synthetic source value; INFORMATIONAL ONLY;
+    safety_stock   NUMBER(12,4),                     -- raw synthetic source value INFORMATIONAL ONLY
                                                      -- computed SS is recomputed in v_inventory_reorder
     min_stock      NUMBER(12),
     max_stock      NUMBER(12),
@@ -123,7 +123,7 @@ CREATE TABLE purchase_orders (
     supplier_id    VARCHAR2(20) NOT NULL,            -- FK suppliers
     order_date     DATE         NOT NULL,
     expected_receipt_date DATE,
-    receipt_date   DATE,                             -- NULL if not yet received; must be >= order_date
+    receipt_date   DATE,                             -- NULL if not yet received must be >= order_date
     ordered_qty    NUMBER(12)   NOT NULL,            -- > 0
     received_qty   NUMBER(12)   DEFAULT 0 NOT NULL,  -- >= 0 and <= ordered_qty
     po_status      VARCHAR2(30) NOT NULL,            -- ORDERED/PARTIALLY_RECEIVED/RECEIVED/CANCELLED

@@ -1,4 +1,4 @@
-﻿"""P9 (Python mirror) â€” KPI analysis, reorder point, alerts, charts, exports.
+"""P9 (Python mirror) â€” KPI analysis, reorder point, alerts, charts, exports.
 
 Computes the SAME quantities as Oracle SQL views (sql/07_create_views.sql)
 using the shared, tested functions in src/inventory_calc.py, so Python /

@@ -1,7 +1,7 @@
 /* ============================================================================
    P9 - Analytical queries (06_analysis_queries.sql)
    Run AFTER 07_create_views.sql. Oracle SQL. NOT EXECUTED in this environment.
-   Explained in beginner-friendly language. Unrounded intermediates; display
+   Explained in beginner-friendly language. Unrounded intermediates display
    rounding (4 dp) applied only in the outermost SELECT of ROP checks.
    ============================================================================ */
 
@@ -26,7 +26,7 @@ FROM sales GROUP BY sale_date ORDER BY sale_date;
 SELECT TO_CHAR(sale_date,'YYYY-MM') AS year_month, SUM(units_sold) AS units_sold
 FROM sales GROUP BY TO_CHAR(sale_date,'YYYY-MM') ORDER BY year_month;
 
-/* 6. Average daily demand (ADD) per product x warehouse (full window; zero-sales days included) */
+/* 6. Average daily demand (ADD) per product x warehouse (full window zero-sales days included) */
 SELECT product_id, warehouse_id, total_units_sold, observed_days, demand_observations,
        ROUND(avg_daily_demand,4) AS avg_daily_demand,
        ROUND(NVL(sigma_d,0),4) AS sigma_d, sigma_status
@@ -70,7 +70,7 @@ SELECT * FROM (
 WHERE ROWNUM <= 5;
 
 /* ---- stock-out specifics ---- */
-/* zero-sales days kept in demand stats; NO_DEMAND rows (ADD=0) listed separately */
+/* zero-sales days kept in demand stats NO_DEMAND rows (ADD=0) listed separately */
 SELECT COUNT(*) zero_sales_transactions FROM sales WHERE units_sold = 0;
 SELECT product_id, warehouse_id FROM v_inventory_reorder WHERE alert_type = 'NO_DEMAND';
 /* fewer than two demand observations (sample sigma cannot be computed) */
@@ -90,7 +90,7 @@ SELECT product_id, warehouse_id,
        ROUND(avg_daily_demand,4) disp_add, ROUND(safety_stock,4) disp_ss, ROUND(reorder_point,4) disp_rop
 FROM v_inventory_reorder ORDER BY product_id, warehouse_id;
 
-/* ---- manual reorder-point verification sample (first 10 rows; compare with
+/* ---- manual reorder-point verification sample (first 10 rows compare with
       docs/rop_manual_verification_10_skus.md and a hand calculation) ---- */
 SELECT * FROM (
     SELECT product_id, warehouse_id, total_units_sold, observed_days,
