@@ -25,7 +25,7 @@ P11 Streamlit + P14 Excel **skipped**.)
 | P14 | Excel route | NOT APPLICABLE | skipped |
 | P15 | testing + results | INCOMPLETE | **Python PASS (35/35)**; **notebook executed 9/9 cells, 6 embedded figures** (`reports/notebook_validation.md`); disposable Oracle 21c XE verified; **Power BI: PBIX conversion/open + 12 supplied KPI DAX values match cleaned CSVs** (`reports/pbix_conversion_report.md`); **full report/ROP/alert DAX not built or tested; official user-DB PASS pending** |
 | P16 | README + data dictionary + user guide + ER + notebook | COMPLETE | `README.md`, `docs/*`, `docs/data_dictionary.md`, `docs/P7*`, `notebooks/exploratory_analysis.ipynb` + notebook PDF, `notebooks/README.md` |
-| P17 | GitHub + demo + .gitignore + no secrets + reproducible | INCOMPLETE | repo connected + pushed; no secrets; raw-Kaggle gitignored (licence unknown); **demo script `docs/demo_script.md` provided, demo video link missing**; verify remote |
+| P17 | GitHub + demo + .gitignore + no secrets + reproducible | INCOMPLETE | repo connected + pushed; no secrets; raw-Kaggle gitignored (licence unknown); **demo script `docs/demo_script.md` + two user-supplied local demo videos in `media/` (`media/README.md`); `media/demo_video_link.txt` records local paths (no hosted URL supplied)**; verify remote |
 | P18 | final audit | COMPLETE (this doc) | honest |
 
 ## User-supplied files added 2026-12-27
@@ -65,6 +65,20 @@ P11 Streamlit + P14 Excel **skipped**.)
   visuals or ROP/alert measures. Evidence: `reports/pbix_conversion_report.md`,
   `reports/pbix_verification.json`.
 - `docs/originals/Inventory_analysis_dashboard_PBIP.zip` — verbatim original zip.
+- `media/Inventory_Stockout_Analysis_Repo_Demo.mp4` — user-supplied **demo video**
+  (presentation/slide-style walkthrough, not a screen recording; 00:01:09.97,
+  1280×720, 30 fps, H.264, no audio, 484,377 bytes; SHA-256
+  `00e78d3b36e1c89046db2202e1e433e1cd95f4234178a2d3edca6c77f974f9a3`; original
+  also in `docs/originals/`). 8 visible numbered slides (`02`–`09`), black
+  intro/tail; observed text overlap on the summary slide (~56–63 s). Details:
+  `media/README.md`.
+- `media/Inventory_Analysis_Dashboard_Demo.mp4` — user-supplied **demo video**
+  (presentation/slide-style dashboard walkthrough, not a screen recording;
+  00:00:42.00, 1280×720, 25 fps, H.264, no audio, 291,654 bytes; SHA-256
+  `fb80cbd7f9684f47a9e1acac58b12e11eee99bc5a695e8a51af97096d3e118ac`; original
+  also in `docs/originals/`). 6 slides, using supplied dashboard figures/visuals;
+  not a recording of the converted PBIX. `media/demo_video_link.txt` records
+  local paths and that **no hosted URL** was supplied.
 
 ## Missing / incomplete (prioritized work remaining)
 1. **Power BI P12 + P13 remaining:** the PBIX is now converted
@@ -87,9 +101,11 @@ P11 Streamlit + P14 Excel **skipped**.)
    `DIM_*`/`FACT_*`, `ADD=T_days`, zero-fill sigma, single quarantine, BR09 in
    Oracle, etc.) not applied — see `docs/reconciliation_srs_v2.md`.
 5. **Reconcile official instructor deliverable list + AC** and confirm acceptance.
-6. **Demo video link** (`media/demo_video_link.txt` absent) and actual PBIX
-   dashboard screenshots (converted PBIX page is blank; none captured/committed);
-   `docs/demo_script.md` provided.
+6. **Hosted demo video URL:** no public link was supplied. Two local slide-style
+   demo videos are committed in `media/` (`media/README.md`,
+   `media/demo_video_link.txt`; not screen recordings of Power BI Desktop/PBIX).
+   Also still missing: actual PBIX dashboard screenshots (converted PBIX page is
+   blank; none captured/committed); `docs/demo_script.md` provided.
 7. **`docs/er_star_schema.png`** not rendered (Mermaid `.mmd` exists).
 
 ## Naming-convention audit
@@ -103,7 +119,9 @@ P4/P6/P7/P12/P13/P15/P18` plus SRS-named copies; `reports/p4b_*`, `p6_*`, `p9_*`
 `notebooks/Inventory_Analysis_Notebook_Full.pdf`; `powerbi/detailed_dashboard_export.pdf`,
 `powerbi/inventory_stockout_dashboard.pbix` (converted PBIX), `powerbi/visuals/*.png`,
 `powerbi/Inventory_analysis_dashboard/` (supplied PBIP); `reports/pbix_conversion_report.md`,
-`reports/pbix_verification.json`; original `project_context.md`; user originals in
+`reports/pbix_verification.json`; `media/Inventory_Stockout_Analysis_Repo_Demo.mp4`,
+`media/Inventory_Analysis_Dashboard_Demo.mp4`, `media/README.md`,
+`media/demo_video_link.txt`; original `project_context.md`; user originals in
 `docs/originals/`. **No 0-byte files; no secrets.**
 
 ## Honesty confirmations
@@ -115,5 +133,8 @@ P4/P6/P7/P12/P13/P15/P18` plus SRS-named copies; `reports/p4b_*`, `p6_*`, `p9_*`
   dashboard screenshots, published link or PDF export from the PBIX; the submitted
   3-page Power BI dashboard PDF, 11 supplied visual PNGs and editable PBIP are
   recorded as supplied artifacts (not PBIX screenshots); no fabricated business
-  insights; raw Kaggle byte-identical (sha256); no silent data deletion; quarantine
-  + log; seed 42; no SQLite; provenance retained.
+  insights; the two `media/` demo videos are user-supplied slide-style
+  walkthroughs with no audio, recorded honestly as not being screen recordings of
+  Power BI Desktop/PBIX, and no hosted video URL is claimed; raw Kaggle
+  byte-identical (sha256); no silent data deletion; quarantine + log; seed 42; no
+  SQLite; provenance retained.

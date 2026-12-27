@@ -20,12 +20,15 @@ Chain). Analyse inventory + sales, identify **stock-out risk**, compute
 > and **one blank report page**. Also present: the supplied editable PBIP
 > (`powerbi/Inventory_analysis_dashboard/`, left verbatim), the supplied **Power BI
 > dashboard PDF** (`powerbi/detailed_dashboard_export.pdf`, 3 pages) and **11
-> supplied visual PNGs** (`powerbi/visuals/`). **Still missing:** full 4-page report
-> build/visuals, ROP/safety-stock/alert DAX measures in Power BI, actual PBIX
-> dashboard screenshots, published link and demo video; P12/P13 remain INCOMPLETE
-> for the report build. See `docs/P18_final_audit.md` and
-> `reports/pbix_conversion_report.md`. Full analysis of the supplied chats:
-> `docs/chat_analysis.md`.
+> supplied visual PNGs** (`powerbi/visuals/`). Two user-supplied **demo videos**
+> are in `media/` (1:10 repo/project walkthrough; 0:42 dashboard walkthrough —
+> presentation/slide-style videos with no audio, not screen recordings; no
+> hosted URL supplied; `media/README.md`, `media/demo_video_link.txt`). **Still
+> missing:** full 4-page report build/visuals, ROP/safety-stock/alert DAX
+> measures in Power BI, actual PBIX dashboard screenshots, and a published
+> link; P12/P13/P17 remain INCOMPLETE for the report build and hosted deploy.
+> See `docs/P18_final_audit.md` and `reports/pbix_conversion_report.md`. Full
+> analysis of the supplied chats: `docs/chat_analysis.md`.
 
 ## Problem statement
 Retailers lose sales on stock-outs and tie up capital on overstock because
@@ -85,6 +88,9 @@ notebooks/   exploratory_analysis.ipynb (executed working copy) + notebook PDF +
 powerbi/     inventory_stockout_dashboard.pbix (PBIX converted from supplied PBIP; 6 tables, 12 KPI measures, 1 blank page),
              Inventory_analysis_dashboard/ (supplied editable PBIP, verbatim), detailed_dashboard_export.pdf (supplied Power BI dashboard PDF; 3 pages),
              visuals/ (11 supplied PNGs), README
+media/       Inventory_Stockout_Analysis_Repo_Demo.mp4 (supplied slide-style demo; 1:10),
+             Inventory_Analysis_Dashboard_Demo.mp4 (supplied slide-style demo; 0:42),
+             README, demo_video_link.txt (no hosted URL supplied)
 ```
 
 ## Installation
@@ -144,6 +150,7 @@ Build 4 pages + DAX + relationships: `docs/P12_powerbi_dashboard_design.md`,
   (3 pages; PDF producer ReportLab; KPI/PO text matches cleaned data); separate
   supplied artifact, not exported from the PBIX.
 - `powerbi/visuals/` — 11 supplied PNGs (7 charts + 4 KPI cards); not PBIX screenshots.
+- `media/` — two supplied demo videos (see demo videos section below).
 
 **Still missing:** report visuals/pages (the converted PBIX has only the supplied
 blank page), ROP/safety-stock/stock-cover/alert DAX measures, actual PBIX
@@ -151,6 +158,25 @@ dashboard screenshots, full Oracle-to-Power BI parity for those measures, and
 optional published link. Note: the supplied PDF has 3 pages; SRS FR18 describes a
 4-page export — confirm with the instructor if an extra page is required. Originals
 are preserved in `docs/originals/`.
+
+## Demo videos (user-supplied; local files, no hosted URL)
+Two MP4 videos were supplied on 2026-12-27 and copied verbatim to `media/`
+(originals also in `docs/originals/`; details/hashes: `media/README.md`):
+- `media/Inventory_Stockout_Analysis_Repo_Demo.mp4` — 00:01:09.97, 1280×720,
+  30 fps, H.264, **no audio**, 484,377 bytes. Slide-style project walkthrough
+  with 8 numbered slides (`02`–`09`), ~7 s each, black intro/tail ~7 s each;
+  covers problem, data/provenance, Python pipeline, replenishment logic,
+  analysis snapshot, Oracle layer, Power BI status and summary. Not a screen
+  recording of the repository UI. On the summary slide (~56–63 s) the last
+  bullet overlaps another line.
+- `media/Inventory_Analysis_Dashboard_Demo.mp4` — 00:00:42.00, 1280×720,
+  25 fps, H.264, **no audio**, 291,654 bytes. Slide-style dashboard walkthrough
+  with 6 slides (~6 s each): title, KPI overview, monthly sales chart, units by
+  category, inventory position, wrap-up. Figures come from the supplied
+  dashboard PDF/visuals; it is **not** a screen recording of the converted PBIX
+  (whose only page is blank) and shows no live slicers/DAX.
+- **Hosted link:** none supplied; `media/demo_video_link.txt` records local
+  paths and states no public URL. Do not claim a hosted video link.
 
 ## Reorder point + stock alert logic
 `docs/project_decisions.md`, `sql/07_create_views.sql`,
@@ -191,6 +217,7 @@ scenario; scheduled refresh; GitHub Actions CI; richer tests; more pages.
 
 ## Screenshots / visuals (not fabricated)
 - `powerbi/visuals/` — user-supplied static PNGs: 7 charts + 4 KPI cards (180 DPI metadata; **not** Power BI screenshots).
+- `media/` — user-supplied slide-style demo videos (see Demo videos section; **not** screen recordings of Power BI Desktop/PBIX).
 - `docs/screenshots/oracle/` — 12 real Oracle execution screenshots + README.
 - `reports/charts/*.png` — Python pipeline charts.
 - **Still missing:** actual Power BI PBIX dashboard screenshots (converted PBIX page is blank) and
