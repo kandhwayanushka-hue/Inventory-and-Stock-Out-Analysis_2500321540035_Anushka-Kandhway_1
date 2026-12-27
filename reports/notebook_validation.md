@@ -56,7 +56,8 @@ quantity 3,315, and the same PO-status table. The notebook run matches all of th
 - One missing `safety_stock` value exists in `cleaned_inventory.csv` and is reported
   by the notebook; the notebook does **not** include the ROP/safety-stock calculations.
 - The 7 chart PNGs and 4 KPI-card PNGs in `powerbi/visuals/` were supplied by the
-  user in `Inventory_Dashboard_Visuals_Full.zip`; they are **static visual exports**,
-  not Power BI Desktop screenshots and not a `.pbix` dashboard.
+  user in `Inventory_Dashboard_Visuals_Full.zip`; they are supplied visual exports,
+  not screenshots of a `.pbix` dashboard. The dashboard PDF is at
+  `powerbi/detailed_dashboard_export.pdf` (3 pages).
 - The working notebook's labels use `₹` as supplied by the user; the raw Kaggle
   dataset does not itself document a currency.

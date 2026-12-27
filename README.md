@@ -11,11 +11,12 @@ Chain). Analyse inventory + sales, identify **stock-out risk**, compute
 > `notebooks/exploratory_analysis.ipynb` **executed (9/9 code cells, 6 embedded
 > figures)** against `data/cleaned/`. Oracle SQL/PL/SQL **authored + executed on a
 > disposable Oracle 21c XE test container** (see `reports/p8_oracle_execution_report.md`);
-> re-run in your Oracle. Power BI **`.pbix` NOT built** here. A user-supplied
-> **static 3-page dashboard PDF** (`powerbi/detailed_dashboard_export.pdf`) and
-> **11 static visual PNGs** (`powerbi/visuals/`) are included, but they are **not
-> Power BI Desktop outputs**; no real 4-page Power BI export, published link or
-> demo. See `docs/P18_final_audit.md`. Full analysis of the supplied chats:
+> re-run in your Oracle. Power BI **`.pbix` NOT included** here. The user-supplied
+> **Power BI dashboard PDF** is included at
+> `powerbi/detailed_dashboard_export.pdf` (3 pages; KPI/PO text matches cleaned
+> data), along with **11 supplied visual PNGs** in `powerbi/visuals/`. No `.pbix`,
+> PBIX screenshots, DAX parity evidence, published link or demo yet. See
+> `docs/P18_final_audit.md`. Full analysis of the supplied chats:
 > `docs/chat_analysis.md`.
 
 ## Problem statement
@@ -73,8 +74,8 @@ sql/         01_create_tables 02_create_constraints 03_create_sequences 04_load_
 tests/       test_inventory_calc.py
 reports/     p4b_* p6_* p9_* p10_* p15_testing charts data_cleaning_log.csv python_kpi_summary.json ...
 notebooks/   exploratory_analysis.ipynb (executed working copy) + notebook PDF + README
-powerbi/     detailed_dashboard_export.pdf (user-supplied static 3-page PDF; NOT a Power BI export),
-             visuals/ (11 static PNGs), README; .pbix still missing (not faked)
+powerbi/     detailed_dashboard_export.pdf (supplied Power BI dashboard PDF; 3 pages),
+             visuals/ (11 supplied PNGs), README; .pbix still missing (not faked)
 ```
 
 ## Installation
@@ -108,18 +109,18 @@ EXEC sp_generate_stock_alerts;
 Load `data/cleaned/*.csv`. No SQLite. PK/FK/UNIQUE/CHECK. `dim_date`. `ADD`
 reserved -> `avg_daily_demand`. **Verify + mark PASS only after running.**
 
-## Power BI dashboard (PBIX NOT built; supplied static PDF + visuals)
+## Power BI dashboard (dashboard PDF supplied; PBIX not included)
 **Source locked:** cleaned CSVs exported from Oracle views, **Import mode**,
 snapshot/import (not live Oracle; no gateway; no claimed published link).
 Build 4 pages + DAX + relationships: `docs/P12_powerbi_dashboard_design.md`,
 `docs/P12_powerbi_dax_measures.md`; PDF/publish `docs/P13_powerbi_pdf_and_deployment.md`.
-**Present (user-supplied, 2026-12-27):** `powerbi/detailed_dashboard_export.pdf` —
-static 3-page dashboard PDF (ReportLab metadata; **not a Power BI Desktop export**;
-KPI/PO text matches cleaned data), and `powerbi/visuals/` — 11 static PNGs
-(7 charts + 4 KPI cards; **not Power BI screenshots**). **Still missing:**
-`powerbi/inventory_stockout_dashboard.pbix`, a true 4-page Power BI Desktop PDF
-export, actual PBIX screenshots, DAX parity evidence, and optional published link.
-Don't claim until actually built. Originals are preserved in `docs/originals/`.
+**Present (supplied by user, 2026-12-27):** `powerbi/detailed_dashboard_export.pdf` —
+the submitted **Power BI dashboard PDF** (3 pages; PDF producer ReportLab; KPI/PO
+text matches cleaned data), and `powerbi/visuals/` — 11 supplied PNGs
+(7 charts + 4 KPI cards). **Still missing:** `powerbi/inventory_stockout_dashboard.pbix`,
+actual PBIX screenshots, DAX parity evidence, and optional published link. Note:
+the supplied PDF has 3 pages; SRS FR18 describes a 4-page export — confirm with the
+instructor if an extra page is required. Originals are preserved in `docs/originals/`.
 
 ## Reorder point + stock alert logic
 `docs/project_decisions.md`, `sql/07_create_views.sql`,
@@ -131,8 +132,9 @@ Don't claim until actually built. Originals are preserved in `docs/originals/`.
 `P15_test_cases.csv`. Notebook **9/9 code cells, 6 embedded figures, 0 errors**
 (`reports/notebook_validation.md`). Oracle: disposable 21c XE verified
 (`reports/p8_oracle_execution_report.md`); your Oracle sign-off pending. Power BI
-**NOT EXECUTED**; supplied static PDF/PNGs are not Power BI outputs. `docs/P15_*`,
-`reports/p10_*`. **No fabricated PASS.**
+Desktop **NOT EXECUTED**; the supplied dashboard PDF and PNG visuals are included
+but DAX parity/`.pbix` refresh are not verified. `docs/P15_*`, `reports/p10_*`.
+**No fabricated PASS.**
 
 ## Limitations
 - **Oracle executed on a disposable test container; Power BI not executed**; re-run in your

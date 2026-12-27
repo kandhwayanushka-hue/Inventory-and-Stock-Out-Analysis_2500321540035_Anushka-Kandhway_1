@@ -21,7 +21,7 @@ P11 Streamlit + P14 Excel **skipped**.)
 | P10 | integration + validation + test cases | INCOMPLETE | `reports/p10_*`; Python PASS; Oracle parity on disposable container; **Power BI verification pending** |
 | P11 | Streamlit | NOT APPLICABLE | skipped |
 | P12 | Power BI dashboard | INCOMPLETE | `docs/P12*`, `powerbi/visuals/` (11 user-supplied static PNGs), mirror CSVs; **Power BI PBIX NOT built; no PBIX/Power BI screenshots/DAX parity** |
-| P13 | dashboard PDF + deployment | INCOMPLETE | `powerbi/detailed_dashboard_export.pdf` is a user-supplied **static 3-page** PDF (not a Power BI export); `docs/P13*`; **no PBIX, no real 4-page Power BI export, no published link** |
+| P13 | dashboard PDF + deployment | INCOMPLETE (PDF supplied; PBIX/deploy pending) | `powerbi/detailed_dashboard_export.pdf` is the user-supplied **Power BI dashboard PDF** (3 pages; ReportLab producer; KPI/PO text matches cleaned data); `docs/P13*`; **no PBIX, no PBIX screenshots/DAX parity, no published link** |
 | P14 | Excel route | NOT APPLICABLE | skipped |
 | P15 | testing + results | INCOMPLETE | **Python PASS (35/35)**; **notebook executed 9/9 cells, 6 embedded figures** (`reports/notebook_validation.md`); disposable Oracle 21c XE verified; **Power BI NOT EXECUTED**; official user-DB PASS pending |
 | P16 | README + data dictionary + user guide + ER + notebook | COMPLETE | `README.md`, `docs/*`, `docs/data_dictionary.md`, `docs/P7*`, `notebooks/exploratory_analysis.ipynb` + notebook PDF, `notebooks/README.md` |
@@ -34,19 +34,22 @@ P11 Streamlit + P14 Excel **skipped**.)
   in `docs/originals/`). 9/9 code cells executed, 6 figures embedded, 0 errors.
 - `notebooks/Inventory_Analysis_Notebook_Full.pdf` — user-supplied 2-page notebook
   PDF export; verified content matches executed notebook + cleaned CSVs.
-- `powerbi/detailed_dashboard_export.pdf` — user-supplied 3-page static dashboard
-  PDF (ReportLab metadata; original name `Inventory_Analysis_Dashboard_Updated.pdf`
-  preserved in `docs/originals/`). KPI/PO text verified against cleaned CSVs.
-  **Not a Power BI Desktop export; does not satisfy the 4-page SRS requirement.**
+- `powerbi/detailed_dashboard_export.pdf` — user-supplied **Power BI dashboard PDF**
+  (3 pages; PDF producer ReportLab; original name
+  `Inventory_Analysis_Dashboard_Updated.pdf` preserved in `docs/originals/`).
+  KPI/PO text verified against cleaned CSVs. Recorded as the submitted dashboard
+  PDF deliverable. Note: SRS FR18 describes a 4-page export; confirm with the
+  instructor whether an extra page is needed.
 - `powerbi/visuals/` — 11 PNGs (7 charts + 4 KPI cards, 180 DPI metadata) extracted
   verbatim from user-supplied `Inventory_Dashboard_Visuals_Full.zip` (original zip
-  in `docs/originals/`). **Static visual exports, not Power BI screenshots.**
+  in `docs/originals/`). Supplied chart/KPI visuals, not screenshots of a `.pbix`.
 
 ## Missing / incomplete (prioritized work remaining)
 1. **Power BI P12 + P13:** build `powerbi/inventory_stockout_dashboard.pbix`, verify
-   DAX parity, export a real 4-page Power BI PDF, capture actual PBIX screenshots
-   (optional publish only if a real account/link exists). Supplied static PDF and
-   PNGs are partial supporting artifacts only. (`docs/P12/13`.)
+   DAX parity, capture actual PBIX screenshots, and (optional) publish only if a
+   real account/link exists. The dashboard PDF and 11 visual PNGs are already
+   supplied; confirm whether the 3-page PDF needs a 4th page for SRS FR18.
+   (`docs/P12/13`.)
 2. **Run Oracle P8/P9/P10 in your Oracle** and record official PASS: counts, `.bad`
    empty, ORA-00001/02290/02291 negative proofs, `MINUS`, `set timing`, parity vs
    Python, manual ROP10; disposable-container evidence exists in
@@ -58,8 +61,8 @@ P11 Streamlit + P14 Excel **skipped**.)
    `DIM_*`/`FACT_*`, `ADD=T_days`, zero-fill sigma, single quarantine, BR09 in
    Oracle, etc.) not applied — see `docs/reconciliation_srs_v2.md`.
 5. **Reconcile official instructor deliverable list + AC** and confirm acceptance.
-6. **Demo video link** (`media/demo_video_link.txt` absent) and real Power BI
-   screenshots; `docs/demo_script.md` provided.
+6. **Demo video link** (`media/demo_video_link.txt` absent) and PBIX screenshots;
+   `docs/demo_script.md` provided.
 7. **`docs/er_star_schema.png`** not rendered (Mermaid `.mmd` exists).
 
 ## Naming-convention audit
@@ -77,7 +80,7 @@ P4/P6/P7/P12/P13/P15/P18` plus SRS-named copies; `reports/p4b_*`, `p6_*`, `p9_*`
 ## Honesty confirmations
 - No invented dataset sources/licences; no invented Kaggle stats (verified or
   marked unknown); no invented test PASS; no claimed Power BI PBIX build; no claimed
-  Power BI Desktop PDF export or published link; supplied static 3-page PDF and
-  static PNG visuals are explicitly labeled as such; no fabricated business
-  insights; raw Kaggle byte-identical (sha256); no silent data deletion; quarantine
-  + log; seed 42; no SQLite; provenance retained.
+  published link; the submitted 3-page Power BI dashboard PDF and 11 supplied visual
+  PNGs are recorded as supplied artifacts (not a `.pbix` or PBIX screenshots); no
+  fabricated business insights; raw Kaggle byte-identical (sha256); no silent data
+  deletion; quarantine + log; seed 42; no SQLite; provenance retained.

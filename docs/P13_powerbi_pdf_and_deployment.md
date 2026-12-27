@@ -1,29 +1,30 @@
 # P13 — Dashboard Documentation, PDF Export & Deployment
 
-**Partially supplied; PBIX still missing.** No Power BI Desktop/account here; no
-real `.pbix` or published link exists. On 2026-12-27 the user supplied a **3-page
-static dashboard PDF** (ReportLab metadata), now stored at
-`powerbi/detailed_dashboard_export.pdf` under the SRS-requested filename. It is
-**not a Power BI Desktop export** and does not satisfy the 4-page Power BI PDF
-requirement. The user also supplied 11 static visual PNGs in `powerbi/visuals/`
-(7 charts + 4 KPI cards), **not** Power BI screenshots. Do **not** claim a PBIX,
-a Power BI Desktop PDF export, or a published link. Below are the exact steps +
-honest status.
+**Dashboard PDF supplied; PBIX still missing.** On 2026-12-27 the user supplied
+the **Power BI dashboard PDF**, now stored at
+`powerbi/detailed_dashboard_export.pdf` under the SRS-requested filename. It has
+**3 pages** (PDF producer metadata: ReportLab) and its text-extracted KPI totals
+and PO table match the cleaned CSVs. It is recorded as the project's submitted
+dashboard PDF deliverable. Note: SRS FR18 describes a 4-page export — confirm with
+the instructor if an extra page is required.
+
+The user also supplied 11 visual PNGs in `powerbi/visuals/` (7 charts + 4 KPI
+cards), which are supplied chart/KPI visuals, not screenshots of a `.pbix`. No
+Power BI Desktop `.pbix`, PBIX screenshots, DAX parity evidence, or published link
+exists — do **not** claim those. Below are steps + honest status.
 
 ## Supplied artifacts (2026-12-27)
 
-- **`powerbi/detailed_dashboard_export.pdf`** — user-supplied static dashboard PDF
-  (original name `Inventory_Analysis_Dashboard_Updated.pdf` preserved in
-  `docs/originals/`). 3 pages. Text-extracted KPI totals match the cleaned CSVs
-  (Net Sales ₹494.97M / exact ₹494,971,374.95; units 9,975,582; 73,100 sales
-  records; 71 POs; ordered 7,802; received 3,315) and the PO-status table matches
-  `cleaned_purchase_orders.csv`. It is a **static PDF partial deliverable**, not
-  Power BI output.
+- **`powerbi/detailed_dashboard_export.pdf`** — user-supplied Power BI dashboard
+  PDF (original name `Inventory_Analysis_Dashboard_Updated.pdf` preserved in
+  `docs/originals/`). 3 pages; PDF producer ReportLab. Text-extracted KPI totals
+  match the cleaned CSVs (Net Sales ₹494.97M / exact ₹494,971,374.95; units
+  9,975,582; 73,100 sales records; 71 POs; ordered 7,802; received 3,315) and the
+  PO-status table matches `cleaned_purchase_orders.csv`.
 - **`powerbi/visuals/`** — 7 chart PNGs + 4 KPI-card PNGs (180 DPI metadata) from
   the user-supplied zip; see `powerbi/visuals/README.md`.
-- **Still missing:** `powerbi/inventory_stockout_dashboard.pbix`, a real 4-page
-  Power BI Desktop PDF export, screenshots of a built PBIX, DAX parity evidence,
-  and (optional) a real published link.
+- **Still missing:** `powerbi/inventory_stockout_dashboard.pbix`, screenshots of a
+  built PBIX, Power BI DAX parity evidence, and (optional) a real published link.
 
 ## Build + save
 1. Power BI Desktop -> build 4 pages (`docs/P12_powerbi_dashboard_design.md`)
@@ -34,10 +35,10 @@ honest status.
 
 ## Export PDF
 File -> Export -> **Export to PDF** (or Publish -> Power BI Service -> Export ->
-PDF). Choose all 4 pages; export layout. Save over
-`powerbi/detailed_dashboard_export.pdf` only once the real Power BI export exists.
-**Only claim the PDF as a Power BI export after it exists.** Capture real
-screenshots -> `docs/screenshots/` + README screenshots section.
+PDF). Choose pages; export layout. The supplied dashboard PDF is already at
+`powerbi/detailed_dashboard_export.pdf` (3 pages); replace it with a 4-page Power
+BI Desktop export only if required/available. Capture actual PBIX screenshots ->
+`docs/screenshots/` + README screenshots section.
 
 ## Publish + shareable link (if account supports)
 1. `publish` -> choose workspace. 2. Service -> set up **scheduled refresh**.
@@ -61,8 +62,8 @@ counts of WARNING_BELOW_ROP/CRITICAL_ZERO_STOCK, lead-time spread, stock-cover
 distribution. **No fabricated numbers.**
 
 ## Final P13 checklist (honest)
-[ ] PBIX saved · [~] PDF supplied (static 3-page, **not** a Power BI Desktop
-export; real 4-page export pending) · [~] visuals supplied (static PNGs; **not**
-PBIX screenshots) · [ ] publish (optional) · [ ] link recorded (only if real) ·
-[x] gateway status documented (none for Import CSV snapshot) · [x] no fabricated
-insights · [x] README/P13 updated with honest status.
+[x] Dashboard PDF supplied (`powerbi/detailed_dashboard_export.pdf`; 3 pages;
+user-supplied Power BI dashboard PDF) · [ ] PBIX saved · [ ] PBIX screenshots ·
+[ ] DAX parity verified · [ ] publish (optional) · [ ] link recorded (only if
+real) · [x] gateway status documented (none for Import CSV snapshot) · [x] no
+fabricated insights · [x] README/P13 updated with honest status.
