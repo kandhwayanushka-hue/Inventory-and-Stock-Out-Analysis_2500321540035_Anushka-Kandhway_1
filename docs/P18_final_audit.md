@@ -18,12 +18,12 @@ P11 Streamlit + P14 Excel **skipped**.)
 | P7 | DB design + Mermaid ER + norm + Oracle | COMPLETE | `docs/P7_database_design.md`, `docs/data_dictionary.md`, `docs/er_star_schema.mmd` (PNG not rendered) |
 | P8 | Oracle DDL/constraints/seq/load/verify | INCOMPLETE | `sql/01..05` authored; **executed on a disposable Oracle 21c XE test container** (`reports/p8_oracle_execution_report.md`); **your Oracle sign-off pending** |
 | P9 | SQL analysis + views + PL/SQL + manual ROP10 | INCOMPLETE | `sql/06..08`, `docs/rop_manual_verification_10_skus.md`, `reports/p9_analysis_report.md`; disposable Oracle 21c XE verified `HEALTHY=238/WARNING_BELOW_ROP=161`; **your Oracle sign-off pending** |
-| P10 | integration + validation + test cases | INCOMPLETE | `reports/p10_*`; Python PASS; Oracle parity on disposable container; **Power BI verification pending** |
+| P10 | integration + validation + test cases | INCOMPLETE | `reports/p10_*`; Python PASS; Oracle parity on disposable container; **Power BI PBIX conversion/data + 12 KPI DAX checks done; full report/ROP DAX pending** |
 | P11 | Streamlit | NOT APPLICABLE | skipped |
-| P12 | Power BI dashboard | INCOMPLETE | `docs/P12*`, `powerbi/visuals/` (11 user-supplied PNGs), `powerbi/Inventory_analysis_dashboard/` (**supplied PBIP**: 6 tables, 9 relationships, 12 KPI measures, 1 blank page; inspected as text, **not Desktop-verified**), mirror CSVs; **PBIX NOT built; no full report visuals, PBIX screenshots or DAX parity** |
-| P13 | dashboard PDF + deployment | INCOMPLETE (PDF + PBIP supplied; PBIX/deploy pending) | `powerbi/detailed_dashboard_export.pdf` is the user-supplied **Power BI dashboard PDF** (3 pages; ReportLab producer; KPI/PO text matches cleaned data); `powerbi/Inventory_analysis_dashboard/Inventory_analysis_dashboard.pbip` is the supplied editable PBIP (`reports/pbip_inspection.md`); `docs/P13*`; **no PBIX, no PBIX screenshots/DAX parity, no published link** |
+| P12 | Power BI dashboard | INCOMPLETE | `docs/P12*`, `powerbi/visuals/` (11 user-supplied PNGs), `powerbi/Inventory_analysis_dashboard/` (supplied PBIP, verbatim), and **`powerbi/inventory_stockout_dashboard.pbix`** (**PBIX converted from the PBIP in Power BI Desktop 2.161.851.0** on 2026-12-27; reopened: 6 tables, 12 supplied KPI measures with DAX values matching cleaned CSVs, 9 user-defined relationships + 5 Desktop auto date/time relationships, **1 blank page / 0 visuals**; `reports/pbix_conversion_report.md`); **no 4-page report visuals, no ROP/safety-stock/alert measures, no PBIX dashboard screenshots, no published link** |
+| P13 | dashboard PDF + deployment | INCOMPLETE (PBIX converted; report/export/deploy pending) | `powerbi/detailed_dashboard_export.pdf` is the user-supplied **Power BI dashboard PDF** (3 pages; ReportLab producer; KPI/PO text matches cleaned data; not exported from the PBIX); `powerbi/inventory_stockout_dashboard.pbix` is the converted PBIX (1 blank page, 12 KPI measures; `reports/pbix_conversion_report.md`); `docs/P13*`; **no 4-page report/ROP-measure DAX, no actual PBIX dashboard screenshots, no published link** |
 | P14 | Excel route | NOT APPLICABLE | skipped |
-| P15 | testing + results | INCOMPLETE | **Python PASS (35/35)**; **notebook executed 9/9 cells, 6 embedded figures** (`reports/notebook_validation.md`); disposable Oracle 21c XE verified; **Power BI NOT EXECUTED**; official user-DB PASS pending |
+| P15 | testing + results | INCOMPLETE | **Python PASS (35/35)**; **notebook executed 9/9 cells, 6 embedded figures** (`reports/notebook_validation.md`); disposable Oracle 21c XE verified; **Power BI: PBIX conversion/open + 12 supplied KPI DAX values match cleaned CSVs** (`reports/pbix_conversion_report.md`); **full report/ROP/alert DAX not built or tested; official user-DB PASS pending** |
 | P16 | README + data dictionary + user guide + ER + notebook | COMPLETE | `README.md`, `docs/*`, `docs/data_dictionary.md`, `docs/P7*`, `notebooks/exploratory_analysis.ipynb` + notebook PDF, `notebooks/README.md` |
 | P17 | GitHub + demo + .gitignore + no secrets + reproducible | INCOMPLETE | repo connected + pushed; no secrets; raw-Kaggle gitignored (licence unknown); **demo script `docs/demo_script.md` provided, demo video link missing**; verify remote |
 | P18 | final audit | COMPLETE (this doc) | honest |
@@ -48,20 +48,34 @@ P11 Streamlit + P14 Excel **skipped**.)
   preserved in `docs/originals/`; SHA-256 `bb94ace2…fd0b69`). 22 files, 8,419,453
   bytes: `.pbip` entry; 6 CSVs in `Data/` **SHA-256 identical to `data/cleaned/`**;
   TMDL semantic model with 6 tables, 9 relationships, 12 KPI measures; report with
-  **1 blank page** (`Inventory Overview`). `pDataFolder` must be pointed at the local
-  `Data` path before Refresh. **Text/JSON inspection only**
-  (`reports/pbip_inspection.md`); not opened in Power BI Desktop. **Not a `.pbix`**;
-  no visual containers, no ROP/safety-stock/alert measures.
+  **1 blank page** (`Inventory Overview`). `pDataFolder` defaults to
+  `C:\Inventory_analysis_dashboard\Data`. **Repo copy left verbatim**; as supplied it
+  did not open in Power BI Desktop 2.161.851.0 (`Missing required artifact
+  'model.bim'`), so a temporary normalized working copy was loaded/refreshed
+  (`reports/pbip_inspection.md`, `reports/pbix_conversion_report.md`). **Not a
+  `.pbix`**; no visual containers, no ROP/safety-stock/alert measures.
+- `powerbi/inventory_stockout_dashboard.pbix` — **PBIX converted from the supplied
+  PBIP in Power BI Desktop 2.161.851.0** (2026-12-27; 2,054,294 bytes; SHA-256
+  `a826928758bc4e5cc15791fd0ba545b28200d7f2c20252ed3030d9125950f8da`). Reopened
+  from disk in a fresh Desktop process: 6 tables (row counts match
+  `data/cleaned/`), 12 supplied KPI measures (DAX results match cleaned CSVs/Python),
+  9 user-defined relationships (+5 Desktop auto date/time relationships = 14 model
+  relationships), **1 blank report page** (1280×720, 0 visuals). Imported data is
+  embedded; re-point `pDataFolder` on another machine before Refresh. No report
+  visuals or ROP/alert measures. Evidence: `reports/pbix_conversion_report.md`,
+  `reports/pbix_verification.json`.
 - `docs/originals/Inventory_analysis_dashboard_PBIP.zip` — verbatim original zip.
 
 ## Missing / incomplete (prioritized work remaining)
-1. **Power BI P12 + P13:** open the supplied PBIP in Power BI Desktop (`pDataFolder`
-   → refresh), add report visuals/ROP/alert measures, build the 4 pages, then
-   **Save As** `powerbi/inventory_stockout_dashboard.pbix`, verify DAX parity,
-   capture actual PBIX screenshots, and (optional) publish only if a real
-   account/link exists. The dashboard PDF, 11 visual PNGs and editable PBIP are
-   already supplied; confirm whether the 3-page PDF needs a 4th page for SRS FR18.
-   (`docs/P12/13`, `reports/pbip_inspection.md`.)
+1. **Power BI P12 + P13 remaining:** the PBIX is now converted
+   (`powerbi/inventory_stockout_dashboard.pbix`: 6 tables, 12 supplied KPI measures,
+   1 blank page; `reports/pbix_conversion_report.md`). Still needed: add report
+   visuals/pages and ROP/safety-stock/alert DAX measures, build the 4 pages, export
+   a real 4-page PDF, capture actual PBIX dashboard screenshots, and (optional)
+   publish only if a real account/link exists. The dashboard PDF, 11 visual PNGs and
+   editable PBIP are already supplied; confirm whether the 3-page PDF needs a 4th
+   page for SRS FR18. (`docs/P12/13`, `reports/pbip_inspection.md`,
+   `reports/pbix_conversion_report.md`.)
 2. **Run Oracle P8/P9/P10 in your Oracle** and record official PASS: counts, `.bad`
    empty, ORA-00001/02290/02291 negative proofs, `MINUS`, `set timing`, parity vs
    Python, manual ROP10; disposable-container evidence exists in
@@ -73,7 +87,8 @@ P11 Streamlit + P14 Excel **skipped**.)
    `DIM_*`/`FACT_*`, `ADD=T_days`, zero-fill sigma, single quarantine, BR09 in
    Oracle, etc.) not applied — see `docs/reconciliation_srs_v2.md`.
 5. **Reconcile official instructor deliverable list + AC** and confirm acceptance.
-6. **Demo video link** (`media/demo_video_link.txt` absent) and PBIX screenshots;
+6. **Demo video link** (`media/demo_video_link.txt` absent) and actual PBIX
+   dashboard screenshots (converted PBIX page is blank; none captured/committed);
    `docs/demo_script.md` provided.
 7. **`docs/er_star_schema.png`** not rendered (Mermaid `.mmd` exists).
 
@@ -86,15 +101,19 @@ P11 Streamlit + P14 Excel **skipped**.)
 P4/P6/P7/P12/P13/P15/P18` plus SRS-named copies; `reports/p4b_*`, `p6_*`, `p9_*`,
 `p10_*`, `p15_testing`, `notebook_validation.*`; `notebooks/exploratory_analysis.ipynb`,
 `notebooks/Inventory_Analysis_Notebook_Full.pdf`; `powerbi/detailed_dashboard_export.pdf`,
-`powerbi/visuals/*.png`, `powerbi/Inventory_analysis_dashboard/` (supplied PBIP);
-original `project_context.md`; user originals in `docs/originals/`. **No 0-byte
-files; no secrets.**
+`powerbi/inventory_stockout_dashboard.pbix` (converted PBIX), `powerbi/visuals/*.png`,
+`powerbi/Inventory_analysis_dashboard/` (supplied PBIP); `reports/pbix_conversion_report.md`,
+`reports/pbix_verification.json`; original `project_context.md`; user originals in
+`docs/originals/`. **No 0-byte files; no secrets.**
 
 ## Honesty confirmations
 - No invented dataset sources/licences; no invented Kaggle stats (verified or
-  marked unknown); no invented test PASS; no claimed Power BI PBIX build; no claimed
-  Power BI Desktop open/refresh; no claimed published link; the submitted 3-page
-  Power BI dashboard PDF, 11 supplied visual PNGs and editable PBIP are recorded as
-  supplied artifacts (not a `.pbix`, not PBIX screenshots, not Desktop-verified); no
-  fabricated business insights; raw Kaggle byte-identical (sha256); no silent data
-  deletion; quarantine + log; seed 42; no SQLite; provenance retained.
+  marked unknown); no invented test PASS; the PBIX is an actual Power BI Desktop
+  2.161.851.0 save from a normalized temp copy of the supplied PBIP — only its
+  verified contents are claimed (6 tables, 12 KPI measures, 9 user-defined + 5 auto
+  date relationships, 1 blank page); no claimed report visuals, ROP/alert DAX, PBIX
+  dashboard screenshots, published link or PDF export from the PBIX; the submitted
+  3-page Power BI dashboard PDF, 11 supplied visual PNGs and editable PBIP are
+  recorded as supplied artifacts (not PBIX screenshots); no fabricated business
+  insights; raw Kaggle byte-identical (sha256); no silent data deletion; quarantine
+  + log; seed 42; no SQLite; provenance retained.

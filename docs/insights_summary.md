@@ -31,4 +31,4 @@ insight is claimed beyond what the numbers show.**
 
 ## Caveats / honesty
 - **Synthetic** supply-chain layer (seed 42, marked) + **Kaggle** `retail_store_inventory.csv` (licence **UNKNOWN**). 
-- My Oracle proof is on a **disposable test container**, not your DB; **Power BI not built; not invented.** Numbers reflect my pipeline output.
+- My Oracle proof is on a **disposable test container**, not your DB; **Power BI 4-page dashboard not built** — the supplied PBIP was only converted to `powerbi/inventory_stockout_dashboard.pbix` (12 supplied KPI measures, 1 blank page; `reports/pbix_conversion_report.md`); not invented. Numbers reflect my pipeline output.

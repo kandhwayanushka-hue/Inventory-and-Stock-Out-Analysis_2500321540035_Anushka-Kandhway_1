@@ -1,0 +1,127 @@
+{
+  "generated_on": "2026-12-27",
+  "task": "Convert user-supplied PBIP to PBIX in installed Power BI Desktop",
+  "input": {
+    "pbip_dir": "powerbi/Inventory_analysis_dashboard",
+    "source_zip": "docs/originals/Inventory_analysis_dashboard_PBIP.zip",
+    "source_zip_sha256": "bb94ace2557b3b8c06d2035034eb17f96bd6a80461b1e0563ed8b41657fd0b69",
+    "pbip_files": 22,
+    "pbip_opened_directly": false,
+    "pbip_direct_open_error": "Issues were found: Cannot read '...Inventory_analysis_dashboard.SemanticModel\\model.bim'. Missing required artifact 'model.bim'.",
+    "repo_pbip_modified": false,
+    "working_copy": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\opencode\\pbip_build\\Inventory_analysis_dashboard (not committed)"
+  },
+  "tool": {
+    "name": "Power BI Desktop",
+    "version": "2.161.851.0",
+    "package": "Microsoft.MicrosoftPowerBIDesktop (Microsoft Store)",
+    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.MicrosoftPowerBIDesktop_2.161.851.0_x64__8wekyb3d8bbwe\\bin\\pbidesktop.exe"
+  },
+  "output": {
+    "path": "powerbi/inventory_stockout_dashboard.pbix",
+    "size_bytes": 2054294,
+    "sha256": "a826928758bc4e5cc15791fd0ba545b28200d7f2c20252ed3030d9125950f8da",
+    "zip_testzip": null,
+    "zip_entries": 11,
+    "entries": {
+      "Version": 8,
+      "[Content_Types].xml": 501,
+      "DiagramLayout": 2146,
+      "Settings": 276,
+      "Metadata": 192,
+      "Report/definition/version.json": 140,
+      "Report/definition/report.json": 565,
+      "Report/definition/pages/pages.json": 191,
+      "Report/definition/pages/InventoryOverview/page.json": 227,
+      "SecurityBindings": 454,
+      "DataModel": 2050427
+    },
+    "reopened_in_fresh_desktop_process": true,
+    "metadata_created_from": "Cloud",
+    "metadata_created_from_release": "2026.12"
+  },
+  "report": {
+    "page_count": 1,
+    "visual_count": 0,
+    "pages": [
+      {
+        "name": "InventoryOverview",
+        "display_name": "Inventory Overview",
+        "width": 1280,
+        "height": 720,
+        "display_option": "FitToPage",
+        "visual_containers": 0
+      }
+    ]
+  },
+  "model": {
+    "supplied_tables": {
+      "cleaned_inventory": 399,
+      "cleaned_products": 20,
+      "cleaned_purchase_orders": 71,
+      "cleaned_sales": 73100,
+      "cleaned_warehouses": 20,
+      "dim_date": 731
+    },
+    "desktop_auto_date_tables": {
+      "DateTableTemplate": 1,
+      "LocalDateTable": 5
+    },
+    "measures_count": 12,
+    "measures": [
+      "Current Stock",
+      "Stock On Order",
+      "Inventory Records",
+      "Purchase Orders Count",
+      "Ordered Quantity",
+      "Received Quantity",
+      "Net Sales Value",
+      "Total Units Sold",
+      "Total Sales Records",
+      "Average Selling Price",
+      "Total Ordered Units",
+      "Average Discount"
+    ],
+    "user_defined_relationships": 9,
+    "desktop_auto_date_relationships": 5,
+    "tmschema_relationships_total": 14
+  },
+  "kpi_values": {
+    "dax": {
+      "Current Stock": 862403,
+      "Stock On Order": 24236,
+      "Inventory Records": 399,
+      "Net Sales Value": 494971374.9485,
+      "Total Units Sold": 9975582,
+      "Total Sales Records": 73100,
+      "Average Selling Price": 55.1351082079343,
+      "Total Ordered Units": 8041327,
+      "Average Discount": 10.0095075239398,
+      "Purchase Orders Count": 71,
+      "Ordered Quantity": 7802,
+      "Received Quantity": 3315
+    },
+    "python_from_cleaned_csv": {
+      "Current Stock": 862403,
+      "Stock On Order": 24236,
+      "Inventory Records": 399,
+      "Net Sales Value": 494971374.94850004,
+      "Total Units Sold": 9975582,
+      "Total Sales Records": 73100,
+      "Average Selling Price": 55.13510820793433,
+      "Total Ordered Units": 8041327,
+      "Average Discount": 10.009507523939808,
+      "Purchase Orders Count": 71,
+      "Ordered Quantity": 7802,
+      "Received Quantity": 3315
+    },
+    "all_match": true
+  },
+  "limits": [
+    "Report contains only the supplied blank Inventory Overview page (0 visuals).",
+    "No ROP, safety-stock, stock-cover, or alert measures are present.",
+    "Not the SRS FR18/AC08 four-page dashboard.",
+    "No PBIX screenshots or published link were produced.",
+    "Embedded pDataFolder points at this machine's repo Data folder; refeshing on another machine requires re-pointing the parameter."
+  ]
+}

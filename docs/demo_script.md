@@ -12,10 +12,15 @@ in `reports/python_kpi_summary.json` / your Oracle + Power BI output.
 4. **Oracle (60s):** `sql/01…08`; normalized + `dim_date`; PK/FK/CHECK; ADD/SS/
    ROP; views; **PL/SQL `sp_generate_stock_alerts`** + exact labels; verify.
    (Run live if Oracle available; else mark NOT EXECUTED.)
-5. **Power BI (60s):** 4 pages; KPIs; trends; stock-out; supplier; DAX parity;
-   Import CSV-from-Oracle-views. (Show real dashboard; no claimed link.)
+5. **Power BI (60s):** show what actually exists: the converted PBIX
+   `powerbi/inventory_stockout_dashboard.pbix` (supplied 6 tables + 12 KPI
+   measures, 1 blank page, data embedded) and the separately supplied dashboard
+   PDF/visuals. The 4-page report, ROP/alert DAX, PBIX screenshots and publish are
+   still to be built — do not present the blank PBIX page as a finished 4-page
+   dashboard.
 6. **Wrap (30s):** locked formulas + alerts; testing honesty; limitations;
    `docs/P18_final_audit.md`; GitHub repo; future scope.
 
-**Do not claim** Oracle/Power BI execution, a published link, PBIX/PDF, demo
-video, or any number not actually produced.
+**Do not claim** a published link, a built 4-page PBIX dashboard, PBIX dashboard
+screenshots, PDF exported from the PBIX, demo video, per-machine Oracle sign-off,
+or any number not actually produced.

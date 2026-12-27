@@ -40,6 +40,10 @@ Reorder point + alerts at **product_id x warehouse_id**. Product-level views agg
 - Provenance `data_source` + `is_synthetic` (+`warehouse_is_synthetic`); synthetic **seed 42**.
 - **Oracle SQL/PLSQL** (not SQLite/MySQL). Consistent `lower_snake_case`.
 - Power BI source locked; no fabricated results/links; **NOT EXECUTED** statuses honest.
+  Supplied PBIP converted to `powerbi/inventory_stockout_dashboard.pbix` in Power BI
+  Desktop 2.161.851.0 (2026-12-27): 6 tables, 12 supplied KPI measures verified vs
+  cleaned CSVs, 1 blank report page; full 4-page report/ROP-alert DAX not built
+  (`reports/pbix_conversion_report.md`).
 
 ## Reproducible pipeline order
 ```

@@ -175,3 +175,13 @@ instructor prompts.
 
 ## Update: originals now added
 The user provided real artifacts; added verbatim to docs/originals/ (SRS v1, **SRS_Final_v2**, SRS review pdf/docx, P7 review docx, real P7, real data dictionary, real P4B report, supply-chain-data-set-metadata.json). My earlier P3_SRS_Final_v2/P7/data_dictionary/p4b remain **reconstructed**; originals take precedence; **not identical.** Reconciliation + conflicts + Kaggle status in docs/reconciliation_srs_v2.md. Note supply-chain-data-set-metadata.json = **different Kaggle dataset**, **CDLA-Sharing-1.0**, creator shiva iyer; NOT transferring to my etail_store_inventory.csv.
+
+## Update (2026-12-27, later): supplied PBIP converted to PBIX
+The user later supplied the notebook, dashboard PDF, visuals zip and editable PBIP
+(all preserved in `docs/originals/`). The supplied PBIP was converted to
+`powerbi/inventory_stockout_dashboard.pbix` in Power BI Desktop 2.161.851.0
+(2026-12-27): 6 tables, 12 supplied KPI measures (values match cleaned CSVs/Python),
+9 user-defined + 5 Desktop auto date/time relationships, 1 blank report page;
+report visuals/ROP-alert DAX/screenshots/publish are still not built
+(`reports/pbix_conversion_report.md`). The "Power BI NOT built here" note above
+describes the earlier pre-supplied-artifact state.

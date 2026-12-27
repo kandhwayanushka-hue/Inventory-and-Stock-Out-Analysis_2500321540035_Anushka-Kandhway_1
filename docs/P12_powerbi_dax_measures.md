@@ -3,7 +3,9 @@
 Source `v_inventory_reorder` unless noted. **No intermediate rounding; display
 rounding only (`FORMAT`, `ROUND(...,4)` in output).** Locked formulas
 (`docs/project_decisions.md`). `ADD` reserved in Oracle; DAX name `avg_daily_demand`.
-**NOT EXECUTED** (no Power BI in this environment).
+**NOT BUILT/EXECUTED in the PBIX** — these design measures are not in the
+supplied model; the converted PBIX contains only the 12 supplied base KPI measures
+(`reports/pbix_conversion_report.md`).
 
 ## KPIs
 ```
