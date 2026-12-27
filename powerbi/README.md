@@ -66,11 +66,12 @@ Oracle, no gateway, no claimed published link).
 - Official Oracle-view CSV export into `data/oracle_exports/` (currently Python-mirror
   previews copied from `data/powerbi_exports/` with an honest README) and full
   Oracle-to-Power BI parity sign-off for ROP/alert measures.
-- Hosted demo video URL: none supplied. Two user-supplied local demo videos are
-  in `media/` (`media/README.md`, `media/demo_video_link.txt`): a 1:10 repo
-  walkthrough and a 0:42 dashboard walkthrough. Both are presentation/slide-style
-  videos with no audio — not screen recordings of Power BI Desktop or the
-  converted PBIX.
+- Hosted demo video links: user-supplied Google Drive links are recorded in
+  `media/demo_video_link.txt` and were verified (2026-12-27) to download
+  byte-identically. Two local demo videos are in `media/` (`media/README.md`):
+  a 1:10 repo walkthrough and a 0:42 dashboard walkthrough. Both are
+  presentation/slide-style videos with no audio — not screen recordings of
+  Power BI Desktop or the converted PBIX.
 
 ## Open/build steps
 
@@ -89,7 +90,7 @@ Oracle, no gateway, no claimed published link).
 **STATUS: PBIX converted from supplied PBIP and data/DAX-verified in Power BI
 Desktop 2.161.851.0 (1 blank page, 6 tables, 12 supplied KPI measures, 9 user
 relationships + 5 auto date relationships); supplied PBIP + dashboard PDF
-(3 pages) + 11 supplied visual PNGs present; two local slide-style demo videos
-present in `media/` (no hosted URL); full report visuals/ROP/alert measures,
-actual PBIX screenshots, published link and hosted demo video URL not present
-(INCOMPLETE for the SRS 4-page dashboard, honest).**
+(3 pages) + 11 supplied visual PNGs present; two slide-style demo videos
+present in `media/` with verified Google Drive links (`media/demo_video_link.txt`);
+full report visuals/ROP/alert measures, actual PBIX screenshots and published
+link not present (INCOMPLETE for the SRS 4-page dashboard, honest).**

@@ -2,8 +2,9 @@
 
 > Two shorter user-supplied presentation-style demo videos are already included
 > in `media/` (1:10 repo walkthrough, 0:42 dashboard walkthrough; slide-style,
-> no audio, not screen recordings; `media/README.md`). No hosted URL was
-> supplied. This script remains a template for a longer live walkthrough.
+> no audio, not screen recordings; `media/README.md`) and hosted on Google Drive
+> (links verified; `media/demo_video_link.txt`). This script remains a template
+> for a longer live walkthrough.
 
 Speak from ACTUAL outputs only; no invented numbers/links. Adjust to real KPIs
 in `reports/python_kpi_summary.json` / your Oracle + Power BI output.
@@ -26,7 +27,9 @@ in `reports/python_kpi_summary.json` / your Oracle + Power BI output.
 6. **Wrap (30s):** locked formulas + alerts; testing honesty; limitations;
    `docs/P18_final_audit.md`; GitHub repo; future scope.
 
-**Do not claim** a published link or hosted demo video URL, a built 4-page PBIX
+**Do not claim** a published Power BI link or hosted PBIX, a built 4-page PBIX
 dashboard, PBIX dashboard screenshots, PDF exported from the PBIX, that the
-slide-style demo videos in `media/` are screen recordings of Power BI Desktop
-or the PBIX, per-machine Oracle sign-off, or any number not actually produced.
+slide-style demo videos in `media/` (also hosted on Google Drive via the
+user-supplied links in `media/demo_video_link.txt`) are screen recordings of
+Power BI Desktop or the PBIX, per-machine Oracle sign-off, or any number not
+actually produced.

@@ -37,8 +37,9 @@ PBIP project, and demo videos are recorded as project artifacts; the Power BI
 `.pbix` was converted from the supplied PBIP on 2026-12-27
 (`powerbi/inventory_stockout_dashboard.pbix`; see `reports/pbix_conversion_report.md`)
 and still contains only the supplied blank page + 12 KPI measures. The demo
-videos are slide-style walkthroughs (no hosted URL supplied; see `media/README.md`),
-not screen recordings of Power BI Desktop or the converted PBIX. Evidence:
+videos are slide-style walkthroughs (Google Drive links supplied and verified
+2026-12-27; see `media/README.md` and `media/demo_video_link.txt`), not screen
+recordings of Power BI Desktop or the converted PBIX. Evidence:
 `reports/notebook_validation.md`, `reports/pbip_inspection.md`,
 `reports/pbix_conversion_report.md`, `reports/pbix_verification.json`,
 `powerbi/README.md`, `media/README.md`, `docs/P13_*.md`.

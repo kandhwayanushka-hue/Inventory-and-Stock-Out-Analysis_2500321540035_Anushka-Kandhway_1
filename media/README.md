@@ -66,10 +66,19 @@ The charts/figures shown are from the supplied dashboard PDF / static visuals;
 the video is **not** a screen recording of the converted PBIX (whose only page
 is blank) and does not demonstrate live slicers or DAX measures.
 
-## Hosted link
+## Hosted links (Google Drive)
 
-No public/hosted video URL was supplied. `media/demo_video_link.txt` records
-that fact and the local repo paths; do not claim a hosted link.
+Both videos are hosted on Google Drive (links supplied by the user on
+2026-12-27). On 2026-12-27 both were fetched via
+`https://drive.google.com/uc?export=download&id=<FILE_ID>` and their sizes and
+SHA-256 hashes matched the local files above byte-for-byte:
+
+- Dashboard walkthrough: <https://drive.google.com/file/d/1-JNbR2yrR_UFwVKGZTrXHmZdmy5MMOOx/view?usp=sharing>
+- Repository / project walkthrough: <https://drive.google.com/file/d/1NVIaAeAT8Wi9-WbGs2A3mdfQHyyPyMCQ/view?usp=sharing>
+
+`media/demo_video_link.txt` records the same links and hashes. The hosted files
+are the same slide-style videos described above — not screen recordings of
+Power BI Desktop or the converted PBIX.
 
 ## Originals
 

@@ -1,22 +1,24 @@
-Demo video link (SRS v2 deliverable #20)
-========================================
+Demo video links (SRS v2 deliverable #20)
+==========================================
 
-Hosted/public video URL: NONE SUPPLIED (no URL was provided and none is invented).
+Hosted on Google Drive (links supplied by the user on 2026-12-27).
+Checked 2026-12-27 by downloading both files via
+https://drive.google.com/uc?export=download&id=<FILE_ID> : sizes and SHA-256
+hashes matched the local `media/` copies byte-for-byte.
 
-User-supplied local demo videos (committed in media/, copied verbatim from
-C:\Users\ADMIN\Downloads on 2026-12-27; originals also in docs/originals/):
+1. Dashboard walkthrough (00:00:42.00, 291,654 bytes)
+   Link: https://drive.google.com/file/d/1-JNbR2yrR_UFwVKGZTrXHmZdmy5MMOOx/view?usp=sharing
+   File: Inventory_Analysis_Dashboard_Demo.mp4
+   SHA-256: fb80cbd7f9684f47a9e1acac58b12e11eee99bc5a695e8a51af97096d3e118ac
+   Local copy: media/Inventory_Analysis_Dashboard_Demo.mp4
 
-1. media/Inventory_Stockout_Analysis_Repo_Demo.mp4
-   - 484,377 bytes; 00:01:09.97; 1280x720, 30 fps, H.264, no audio
-   - SHA-256 00e78d3b36e1c89046db2202e1e433e1cd95f4234178a2d3edca6c77f974f9a3
-   - Presentation/slide-style project walkthrough (8 numbered slides 02-09),
-     not a screen recording of the repository UI or Power BI Desktop.
+2. Repository / project walkthrough (00:01:09.97, 484,377 bytes)
+   Link: https://drive.google.com/file/d/1NVIaAeAT8Wi9-WbGs2A3mdfQHyyPyMCQ/view?usp=sharing
+   File: Inventory_Stockout_Analysis_Repo_Demo.mp4
+   SHA-256: 00e78d3b36e1c89046db2202e1e433e1cd95f4234178a2d3edca6c77f974f9a3
+   Local copy: media/Inventory_Stockout_Analysis_Repo_Demo.mp4
 
-2. media/Inventory_Analysis_Dashboard_Demo.mp4
-   - 291,654 bytes; 00:00:42.00; 1280x720, 25 fps, H.264, no audio
-   - SHA-256 fb80cbd7f9684f47a9e1acac58b12e11eee99bc5a695e8a51af97096d3e118ac
-   - Presentation/slide-style dashboard walkthrough (6 slides), using supplied
-     dashboard figures/visuals; not a screen recording of the converted PBIX
-     (whose report page is blank).
-
-Details and observed limitations: media/README.md
+Both hosted videos are the same user-supplied presentation/slide-style
+walkthroughs (no audio); they are not screen recordings of Power BI Desktop or
+the converted PBIX, whose only page is blank. Details/limitations:
+media/README.md. Originals: docs/originals/.

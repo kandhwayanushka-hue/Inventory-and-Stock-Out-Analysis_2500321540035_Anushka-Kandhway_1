@@ -21,10 +21,11 @@ project's submitted dashboard PDF deliverable, a separate user-supplied artifact
 with the instructor if an extra page is required. The 11 visual PNGs in
 `powerbi/visuals/` (7 charts + 4 KPI cards) are supplied chart/KPI visuals, not
 screenshots of a `.pbix`. **No actual PBIX dashboard screenshots and no published
-link exist** — do not claim those. Two user-supplied local **demo videos** are in
-`media/` (repo demo 1:10, dashboard demo 0:42; slide-style presentation videos,
-no audio, not screen recordings of Power BI Desktop/PBIX, no hosted URL;
-`media/README.md`). Below are the honest status and remaining steps.
+link exist** — do not claim those. Two user-supplied **demo videos** are in
+`media/` and hosted on Google Drive (repo demo 1:10, dashboard demo 0:42; links
+in `media/demo_video_link.txt`, verified downloadable/byte-identical 2026-12-27;
+slide-style presentation videos, no audio, not screen recordings of Power BI
+Desktop/PBIX; `media/README.md`). Below are the honest status and remaining steps.
 
 ## Supplied artifacts and converted PBIX (2026-12-27)
 
@@ -120,8 +121,9 @@ Desktop conversion, edits documented) · [x] PBIX saved
 measures verified vs cleaned CSV/Python (`reports/pbix_conversion_report.md`) ·
 [ ] Full 4-page report/visuals + ROP/safety/alert DAX built in PBIX · [ ] Actual
 PBIX dashboard screenshots · [ ] Full Oracle-to-Power BI parity (ROP/alert not
-built yet) · [ ] publish (optional) · [ ] link recorded (only if real; none
-supplied) · [x] local demo videos supplied (`media/`; slide-style, not PBIX
-screen recordings; no hosted URL) · [x] gateway status documented (none for
+built yet) · [ ] publish (optional) · [ ] published Power BI link recorded (only
+if real; none supplied) · [x] local demo videos + hosted Google Drive links
+supplied and verified (`media/`; slide-style, not PBIX screen recordings;
+`media/demo_video_link.txt`) · [x] gateway status documented (none for
 Import CSV snapshot) · [x] no fabricated insights · [x] README/P13 updated with
 honest status.

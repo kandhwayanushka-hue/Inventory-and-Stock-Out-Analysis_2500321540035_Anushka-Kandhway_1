@@ -22,11 +22,12 @@ Chain). Analyse inventory + sales, identify **stock-out risk**, compute
 > dashboard PDF** (`powerbi/detailed_dashboard_export.pdf`, 3 pages) and **11
 > supplied visual PNGs** (`powerbi/visuals/`). Two user-supplied **demo videos**
 > are in `media/` (1:10 repo/project walkthrough; 0:42 dashboard walkthrough —
-> presentation/slide-style videos with no audio, not screen recordings; no
-> hosted URL supplied; `media/README.md`, `media/demo_video_link.txt`). **Still
-> missing:** full 4-page report build/visuals, ROP/safety-stock/alert DAX
-> measures in Power BI, actual PBIX dashboard screenshots, and a published
-> link; P12/P13/P17 remain INCOMPLETE for the report build and hosted deploy.
+> presentation/slide-style videos with no audio, not screen recordings; hosted
+> on Google Drive, links verified byte-identical to local files in
+> `media/demo_video_link.txt` / `media/README.md`). **Still missing:** full
+> 4-page report build/visuals, ROP/safety-stock/alert DAX measures in Power BI,
+> actual PBIX dashboard screenshots, and a published Power BI link;
+> P12/P13 remain INCOMPLETE for the report build and hosted deploy.
 > See `docs/P18_final_audit.md` and `reports/pbix_conversion_report.md`. Full
 > analysis of the supplied chats: `docs/chat_analysis.md`.
 
@@ -90,7 +91,7 @@ powerbi/     inventory_stockout_dashboard.pbix (PBIX converted from supplied PBI
              visuals/ (11 supplied PNGs), README
 media/       Inventory_Stockout_Analysis_Repo_Demo.mp4 (supplied slide-style demo; 1:10),
              Inventory_Analysis_Dashboard_Demo.mp4 (supplied slide-style demo; 0:42),
-             README, demo_video_link.txt (no hosted URL supplied)
+             README, demo_video_link.txt (Google Drive links)
 ```
 
 ## Installation
@@ -159,9 +160,15 @@ optional published link. Note: the supplied PDF has 3 pages; SRS FR18 describes 
 4-page export — confirm with the instructor if an extra page is required. Originals
 are preserved in `docs/originals/`.
 
-## Demo videos (user-supplied; local files, no hosted URL)
+## Demo videos (user-supplied; local files + Google Drive links)
 Two MP4 videos were supplied on 2026-12-27 and copied verbatim to `media/`
-(originals also in `docs/originals/`; details/hashes: `media/README.md`):
+(originals also in `docs/originals/`; details/hashes: `media/README.md`). The
+user also supplied Google Drive links, verified on 2026-12-27 to download
+byte-identically to the local copies: dashboard walkthrough
+<https://drive.google.com/file/d/1-JNbR2yrR_UFwVKGZTrXHmZdmy5MMOOx/view?usp=sharing>
+and repo/project walkthrough
+<https://drive.google.com/file/d/1NVIaAeAT8Wi9-WbGs2A3mdfQHyyPyMCQ/view?usp=sharing>
+(recorded in `media/demo_video_link.txt`).
 - `media/Inventory_Stockout_Analysis_Repo_Demo.mp4` — 00:01:09.97, 1280×720,
   30 fps, H.264, **no audio**, 484,377 bytes. Slide-style project walkthrough
   with 8 numbered slides (`02`–`09`), ~7 s each, black intro/tail ~7 s each;
@@ -175,8 +182,10 @@ Two MP4 videos were supplied on 2026-12-27 and copied verbatim to `media/`
   category, inventory position, wrap-up. Figures come from the supplied
   dashboard PDF/visuals; it is **not** a screen recording of the converted PBIX
   (whose only page is blank) and shows no live slicers/DAX.
-- **Hosted link:** none supplied; `media/demo_video_link.txt` records local
-  paths and states no public URL. Do not claim a hosted video link.
+- **Hosted links:** Google Drive links are recorded in
+  `media/demo_video_link.txt`; both were downloaded and verified byte-identical
+  to the local files. They are the same slide-style videos, not screen
+  recordings of Power BI/PBIX or of the live repository UI.
 
 ## Reorder point + stock alert logic
 `docs/project_decisions.md`, `sql/07_create_views.sql`,
