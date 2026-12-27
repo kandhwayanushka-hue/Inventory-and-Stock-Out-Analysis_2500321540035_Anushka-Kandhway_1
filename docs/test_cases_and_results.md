@@ -1,8 +1,9 @@
 # Test Cases & Results (P15) — honest
 
 **No fabricated results.** Only statuses with evidence are PASS; rest `NOT EXECUTED`.
-Stamped: Git commit `1298141`, run `reports/p15_testing/python_test_results.txt`,
-timestamps in reports. **(commit hash current at generation; verify.)**
+Python evidence: run recorded in `reports/p15_testing/python_test_results.txt`
+(stamped at commit `1298141`). Notebook evidence: executed 2026-12-27, timestamp
+and hashes in `reports/notebook_validation.json`. **No Power BI execution/PASS.**
 
 ## Python — EXECUTED + PASS
 `python -m unittest discover -s tests -v` → **Ran 35 tests … OK.** Evidence
@@ -21,8 +22,16 @@ no intermediate rounding, **4-dp display**, LT invalid, `recommended_order_qty`.
 - counts `731/20/20/8/73100/399/71/399`. 
 - **Official P8/P9/P10/P15 in YOUR Oracle + `ORA-00001/02290/02291` negative tests + `MINUS` + `set timing` + `.bad` empty: NOT EXECUTED** (no fabricated pass).
 
+## Notebook — EXECUTED + PASS (working copy, 2026-12-27)
+- User-supplied `Inventory_Analysis_Dashboard_Full.ipynb` was unexecuted; verbatim original in `docs/originals/`.
+- Working copy `notebooks/exploratory_analysis.ipynb` (CSV path resolution adapted only) executed against `data/cleaned/`: **9/9 code cells, 6 embedded figures, 0 errors**.
+- Outputs verified: Net Sales `₹494,971,374.95`, units `9,975,582`, sales rows `73,100`, avg price `₹55.14`, current stock `862,403`, POs `71`, ordered `7,802`, received `3,315`; PO-status table and row counts match `cleaned_*.csv` / `dim_date.csv`. Matches KPI text in the supplied notebook PDF and dashboard PDF.
+- Evidence: `reports/notebook_validation.md`, `reports/notebook_validation.json`, embedded outputs in the notebook.
+- **Not covered by this notebook:** ROP/safety-stock calculations, Oracle, Power BI.
+
 ## Power BI — NOT EXECUTED
 Dashboard testing checklist `docs/P12/13`, `docs/P15`. Build + verify; no claimed pass.
+User-supplied static 3-page dashboard PDF (`powerbi/detailed_dashboard_export.pdf`) and 11 static PNG visuals (`powerbi/visuals/`) are **not** Power BI Desktop outputs and not a Power BI test pass; PBIX missing.
 
 ## Detail
 `docs/P15_testing_and_results.md`, `reports/p15_testing/`, `reports/p10_*`, `reports/p8_oracle_execution_report.md`, `reports/p9_analysis_report.md`. **No fabricated PASS; NOT EXECUTED where not run.**

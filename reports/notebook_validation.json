@@ -1,0 +1,35 @@
+{
+  "executed_at_local": "2026-12-27T18:10:19+05:30",
+  "python": "3.11.9",
+  "pandas": "3.0.5",
+  "matplotlib": "3.11.2",
+  "source_original": "C:\\Users\\ADMIN\\Downloads\\Inventory_Analysis_Dashboard_Full.ipynb",
+  "source_original_sha256": "16a735096f33bd163d556057507869c7f99043598448a148498d194871c8aeee",
+  "working_notebook": "notebooks/exploratory_analysis.ipynb",
+  "working_notebook_sha256": "94348784316ceec33efae667650e70df71c9f2e39b108cf6608e622340cf463f",
+  "code_cells_executed": 9,
+  "figure_cells": [
+    5,
+    7,
+    9,
+    11,
+    13,
+    15
+  ],
+  "figures_embedded": 6,
+  "data_dir": "data/cleaned",
+  "data_sha256": {
+    "cleaned_sales.csv": "bcca6de76cbe15083f8cb45c168abaf3934e9e8ba81fef59636b283e2e24961a",
+    "cleaned_inventory.csv": "13bea5c92c696e5d2209a14fbaffae745415cbed4a612f73285e22dfac0b02bc",
+    "cleaned_warehouses.csv": "543050c3b5fe7e96f79974e0b5812ceed8cb4ccef0c0f7711367014aa179d427",
+    "cleaned_products.csv": "fe6514ab0f9821921cf814c8fb0a1eb0c68a1c2738fbf02bf17e766b62086b92",
+    "cleaned_purchase_orders.csv": "44595fcfa0bb9e95d0dfc7db025b9cb2dc6b3ce67665ca7b853b96d267fb8439",
+    "dim_date.csv": "f1211d23e3f071677b60260138aef88f99fc0bede4b13ba422649d5344a51e5f"
+  },
+  "text_outputs": {
+    "1": "Using cleaned CSVs from: C:\\Users\\ADMIN\\OneDrive\\Desktop\\Inventory_Stock_Out_Analysis\\data\\cleaned",
+    "3": "Net Sales Value: ₹494,971,374.95\nTotal Units Sold: 9,975,582\nTotal Sales Records: 73,100\nAverage Selling Price: ₹55.14\nCurrent Stock: 862,403\nPurchase Orders: 71\nOrdered Quantity: 7,802\nReceived Quantity: 3,315",
+    "15": "                    orders  ordered_qty  received_qty\npo_status                                            \nCANCELLED               15         1420             0\nORDERED                 17         1825             0\nPARTIALLY_RECEIVED      21         2554          1312\nRECEIVED                18         2003          2003",
+    "17": "Sales rows: 73100\nInventory rows: 399\nWarehouse rows: 20\nProduct rows: 20\nPurchase order rows: 71\nDate dimension rows: 731\nProduct IDs in product file: 20\nMissing safety stock: 1\nSynthetic purchase orders: 71\nSynthetic inventory rows: 399\nSynthetic warehouse rows: 20"
+  }
+}

@@ -11,6 +11,17 @@ Copied from `C:\Users\ADMIN\Downloads`. Not modified. No secrets.
 7. `data_dictionary_inventory_and_stock_out_analysis_system.md` — data dictionary
 8. `reports_p4b_integration_summary_report.md` — your P4B report
 9. `supply-chain-data-set-metadata.json` — Kaggle **"supply chain data set"** metadata (Croissant): **`license = Community Data License Agreement - Sharing - Version 1.0 (CDLA-Sharing-1.0)`, creator shiva iyer / shivaiyer129, `.xlsx`, NOT my `retail_store_inventory.csv`.**
+10. `Inventory_Analysis_Dashboard_Full.ipynb` — user-supplied unexecuted dashboard notebook (18 cells; 6 CSVs; 6 chart cells + KPI/table cells). **Original preserved verbatim.** Working executed copy: `notebooks/exploratory_analysis.ipynb` (paths adapted only). SHA-256 `16a735096f33bd163d556057507869c7f99043598448a148498d194871c8aeee`.
+11. `Inventory_Analysis_Dashboard_Updated.pdf` — user-supplied **3-page static dashboard PDF** (ReportLab metadata; not a Power BI Desktop export). Working copy at SRS-requested path: `powerbi/detailed_dashboard_export.pdf`. KPI/PO text verified against cleaned CSVs. SHA-256 `6b500a3a52c16e32b52bf9fc4f17fb4322363e25d7e0fb3ba1c0cde7f45f2d52`.
+12. `Inventory_Dashboard_Visuals_Full.zip` — user-supplied zip with **11 static PNG visuals** (7 charts + 4 KPI cards; 180 DPI metadata), extracted verbatim to `powerbi/visuals/`. **Not Power BI screenshots.** SHA-256 `1df99a9545692f35095b5f3d10384b872324b3c7fd1273b68e088915fed5ab9c`.
+13. `Inventory_Analysis_Notebook_Full.pdf` — user-supplied 2-page notebook PDF export; copied verbatim to `notebooks/Inventory_Analysis_Notebook_Full.pdf`. Matches executed notebook outputs. SHA-256 `38215dd214981647bdd2d48a9faf872ddedaf47acf3170bed58936ea49dfb6bc`.
+
+**2026-12-27 additions (10–13):** supplied by the user after the earlier 9 originals;
+originals are unchanged (hashes above). Added to working locations:
+`notebooks/exploratory_analysis.ipynb`, `notebooks/Inventory_Analysis_Notebook_Full.pdf`,
+`powerbi/detailed_dashboard_export.pdf`, `powerbi/visuals/*.png`. The PDF/PNGs are
+**not** Power BI Desktop outputs; Power BI `.pbix` remains missing. Evidence:
+`reports/notebook_validation.md`, `powerbi/README.md`, `docs/P13_*.md`.
 
 **Source-of-truth note:** treat `SRS_Final_v2` (+ real P7 + real data dictionary +
 your P4B) as authoritative. My `docs/P3_SRS_Final_v2.md`, `docs/P7…`, `docs/data_dictionary.md`,

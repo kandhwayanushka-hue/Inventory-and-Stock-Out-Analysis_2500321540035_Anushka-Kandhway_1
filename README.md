@@ -7,11 +7,16 @@ Chain). Analyse inventory + sales, identify **stock-out risk**, compute
 **Stack:** Python (Pandas Ã‚Â· NumPy Ã‚Â· Matplotlib Ã‚Â· Seaborn) Ã‚Â· **Oracle SQL & PL/SQL** Ã‚Â· Power BI Ã‚Â· GitHub
 **No SQLite.** Original raw data is never modified. No invented results/licences/links.
 
-> **Honest status.** Python pipeline **executed + tested (35 tests PASS)**. Oracle
-> SQL/PL/SQL **authored + executed on a disposable Oracle 21c XE test container**
-> (see `reports/p8_oracle_execution_report.md`); re-run in your Oracle. Power BI **spec + DAX provided, NOT
-> built** here. No claimed PBIX/PDF/published link/demo. See `docs/P18_final_audit.md`.
-> Full analysis of the supplied chats: `docs/chat_analysis.md`.
+> **Honest status.** Python pipeline **executed + tested (35 tests PASS)**. Notebook
+> `notebooks/exploratory_analysis.ipynb` **executed (9/9 code cells, 6 embedded
+> figures)** against `data/cleaned/`. Oracle SQL/PL/SQL **authored + executed on a
+> disposable Oracle 21c XE test container** (see `reports/p8_oracle_execution_report.md`);
+> re-run in your Oracle. Power BI **`.pbix` NOT built** here. A user-supplied
+> **static 3-page dashboard PDF** (`powerbi/detailed_dashboard_export.pdf`) and
+> **11 static visual PNGs** (`powerbi/visuals/`) are included, but they are **not
+> Power BI Desktop outputs**; no real 4-page Power BI export, published link or
+> demo. See `docs/P18_final_audit.md`. Full analysis of the supplied chats:
+> `docs/chat_analysis.md`.
 
 ## Problem statement
 Retailers lose sales on stock-outs and tie up capital on overstock because
@@ -67,8 +72,9 @@ src/         01_generate_synthetic_data.py 01b_integrate_data.py 02_clean_and_kp
 sql/         01_create_tables 02_create_constraints 03_create_sequences 04_load_data 05_verify_data 06_analysis_queries 07_create_views 08_stock_alert_procedure (.sql)
 tests/       test_inventory_calc.py
 reports/     p4b_* p6_* p9_* p10_* p15_testing charts data_cleaning_log.csv python_kpi_summary.json ...
-notebooks/   (optional)
-powerbi/     PBIX/PDF targets + instructions (not faked)
+notebooks/   exploratory_analysis.ipynb (executed working copy) + notebook PDF + README
+powerbi/     detailed_dashboard_export.pdf (user-supplied static 3-page PDF; NOT a Power BI export),
+             visuals/ (11 static PNGs), README; .pbix still missing (not faked)
 ```
 
 ## Installation
@@ -102,12 +108,18 @@ EXEC sp_generate_stock_alerts;
 Load `data/cleaned/*.csv`. No SQLite. PK/FK/UNIQUE/CHECK. `dim_date`. `ADD`
 reserved -> `avg_daily_demand`. **Verify + mark PASS only after running.**
 
-## Power BI dashboard (NOT built here)
+## Power BI dashboard (PBIX NOT built; supplied static PDF + visuals)
 **Source locked:** cleaned CSVs exported from Oracle views, **Import mode**,
 snapshot/import (not live Oracle; no gateway; no claimed published link).
 Build 4 pages + DAX + relationships: `docs/P12_powerbi_dashboard_design.md`,
 `docs/P12_powerbi_dax_measures.md`; PDF/publish `docs/P13_powerbi_pdf_and_deployment.md`.
-Save `powerbi/*.pbix`. Don't claim until actually done.
+**Present (user-supplied, 2026-12-27):** `powerbi/detailed_dashboard_export.pdf` —
+static 3-page dashboard PDF (ReportLab metadata; **not a Power BI Desktop export**;
+KPI/PO text matches cleaned data), and `powerbi/visuals/` — 11 static PNGs
+(7 charts + 4 KPI cards; **not Power BI screenshots**). **Still missing:**
+`powerbi/inventory_stockout_dashboard.pbix`, a true 4-page Power BI Desktop PDF
+export, actual PBIX screenshots, DAX parity evidence, and optional published link.
+Don't claim until actually built. Originals are preserved in `docs/originals/`.
 
 ## Reorder point + stock alert logic
 `docs/project_decisions.md`, `sql/07_create_views.sql`,
@@ -116,7 +128,10 @@ Save `powerbi/*.pbix`. Don't claim until actually done.
 
 ## Testing
 **Python PASS (35 tests)** `reports/p15_testing/python_test_results.txt` +
-`P15_test_cases.csv`. Oracle/Power BI **NOT EXECUTED** honestly. `docs/P15_*`,
+`P15_test_cases.csv`. Notebook **9/9 code cells, 6 embedded figures, 0 errors**
+(`reports/notebook_validation.md`). Oracle: disposable 21c XE verified
+(`reports/p8_oracle_execution_report.md`); your Oracle sign-off pending. Power BI
+**NOT EXECUTED**; supplied static PDF/PNGs are not Power BI outputs. `docs/P15_*`,
 `reports/p10_*`. **No fabricated PASS.**
 
 ## Limitations
@@ -135,9 +150,11 @@ Combined demand+lead-time-variability SS; dynamic service level; forecasting;
 live Oracle + gateway; automated replenishment; alert notifications; multi-
 scenario; scheduled refresh; GitHub Actions CI; richer tests; more pages.
 
-## Screenshots (placeholders; add real after building - not fabricated)
-- `docs/screenshots/p1_inventory_overview.png`, `p2_sales.png`, `p3_stockout.png`, `p4_supplier.png`
-- `docs/screenshots/er_diagram.png`, `reports/charts/*.png`, `docs/screenshots/oracle_*.png`, `docs/screenshots/oracle/*.png` (real Oracle evidence)
+## Screenshots / visuals (not fabricated)
+- `powerbi/visuals/` — user-supplied static PNGs: 7 charts + 4 KPI cards (180 DPI metadata; **not** Power BI screenshots).
+- `docs/screenshots/oracle/` — 12 real Oracle execution screenshots + README.
+- `reports/charts/*.png` — Python pipeline charts.
+- **Still missing:** actual Power BI PBIX screenshots and `docs/er_star_schema.png` (Mermaid `.mmd` exists).
 
 ## GitHub / reproducibility
 See `docs/demo_script.md`. `.gitignore` excludes secrets + caches + uncommitted
