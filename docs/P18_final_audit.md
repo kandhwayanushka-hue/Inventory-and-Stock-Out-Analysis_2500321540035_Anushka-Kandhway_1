@@ -4,7 +4,8 @@ Compare actual artifacts vs `project_context.md`, `docs/P3_SRS_Final_v2.md`, the
 authoritative `docs/originals/` SRS v2, and the single consistent checklist.
 **No claim COMPLETE without evidence.** Statuses: **COMPLETE** / **INCOMPLETE** /
 **NOT APPLICABLE**. (P10/P15-P18 + P11/P14 are project-proposed labels;
-P11 Streamlit + P14 Excel **skipped**.)
+P11 Streamlit + P14 Excel **skipped**.) Detailed status report:
+`reports/project_status_report.md` / `reports/project_status_report.pdf`.
 
 ## Status summary
 | Phase | Artifact | Status | Evidence / gap |

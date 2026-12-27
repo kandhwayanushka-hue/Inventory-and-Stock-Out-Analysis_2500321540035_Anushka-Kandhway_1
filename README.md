@@ -28,8 +28,9 @@ Chain). Analyse inventory + sales, identify **stock-out risk**, compute
 > 4-page report build/visuals, ROP/safety-stock/alert DAX measures in Power BI,
 > actual PBIX dashboard screenshots, and a published Power BI link;
 > P12/P13 remain INCOMPLETE for the report build and hosted deploy.
-> See `docs/P18_final_audit.md` and `reports/pbix_conversion_report.md`. Full
-> analysis of the supplied chats: `docs/chat_analysis.md`.
+> See `docs/P18_final_audit.md`, `reports/pbix_conversion_report.md`, and the full
+> status report `reports/project_status_report.md` / `reports/project_status_report.pdf`.
+> Full analysis of the supplied chats: `docs/chat_analysis.md`.
 
 ## Problem statement
 Retailers lose sales on stock-outs and tie up capital on overstock because
