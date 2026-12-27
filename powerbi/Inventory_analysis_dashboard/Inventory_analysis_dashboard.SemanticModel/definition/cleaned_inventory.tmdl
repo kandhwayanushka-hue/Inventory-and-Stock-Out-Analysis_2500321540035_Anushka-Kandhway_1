@@ -1,0 +1,77 @@
+table cleaned_inventory
+ measure 'Current Stock' = SUM('cleaned_inventory'[current_stock])
+  formatString: #,0
+  displayFolder: KPIs
+ measure 'Stock On Order' = SUM('cleaned_inventory'[on_order_qty])
+  formatString: #,0
+  displayFolder: KPIs
+ measure 'Inventory Records' = COUNTROWS('cleaned_inventory')
+  formatString: #,0
+  displayFolder: KPIs
+ column 'inventory_id'
+  dataType: string
+  sourceColumn: inventory_id
+  summarizeBy: none
+ column 'product_id'
+  dataType: string
+  sourceColumn: product_id
+  summarizeBy: none
+ column 'warehouse_id'
+  dataType: string
+  sourceColumn: warehouse_id
+  summarizeBy: none
+ column 'supplier_id'
+  dataType: string
+  sourceColumn: supplier_id
+  summarizeBy: none
+ column 'snapshot_date'
+  dataType: dateTime
+  sourceColumn: snapshot_date
+  summarizeBy: none
+  formatString: Short Date
+ column 'current_stock'
+  dataType: int64
+  sourceColumn: current_stock
+  summarizeBy: sum
+ column 'on_order_qty'
+  dataType: int64
+  sourceColumn: on_order_qty
+  summarizeBy: sum
+ column 'safety_stock'
+  dataType: double
+  sourceColumn: safety_stock
+  summarizeBy: sum
+ column 'min_stock'
+  dataType: int64
+  sourceColumn: min_stock
+  summarizeBy: sum
+ column 'max_stock'
+  dataType: int64
+  sourceColumn: max_stock
+  summarizeBy: sum
+ column 'last_replenished_date'
+  dataType: dateTime
+  sourceColumn: last_replenished_date
+  summarizeBy: none
+  formatString: Short Date
+ column 'data_source'
+  dataType: string
+  sourceColumn: data_source
+  summarizeBy: none
+ column 'is_synthetic'
+  dataType: int64
+  sourceColumn: is_synthetic
+  summarizeBy: sum
+ column 'safety_stock_source_flag'
+  dataType: string
+  sourceColumn: safety_stock_source_flag
+  summarizeBy: none
+ partition cleaned_inventory = m
+  mode: import
+  source =
+   let
+    Source = Csv.Document(File.Contents(pDataFolder & "/cleaned_inventory.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"inventory_id", type text}, {"product_id", type text}, {"warehouse_id", type text}, {"supplier_id", type text}, {"snapshot_date", type date}, {"current_stock", Int64.Type}, {"on_order_qty", Int64.Type}, {"safety_stock", type number}, {"min_stock", Int64.Type}, {"max_stock", Int64.Type}, {"last_replenished_date", type date}, {"data_source", type text}, {"is_synthetic", Int64.Type}, {"safety_stock_source_flag", type text}})
+   in
+    ChangedType

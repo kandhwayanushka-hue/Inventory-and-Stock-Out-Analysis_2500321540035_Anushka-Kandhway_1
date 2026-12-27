@@ -1,7 +1,9 @@
 # P13 — Dashboard Documentation, PDF Export & Deployment
 
-**Dashboard PDF supplied; PBIX still missing.** On 2026-12-27 the user supplied
-the **Power BI dashboard PDF**, now stored at
+**PBIP + dashboard PDF supplied; PBIX still missing.** On 2026-12-27 the user
+supplied an editable **Power BI Project (PBIP)** archive (`powerbi/Inventory_analysis_dashboard/`;
+6 tables, 9 relationships, 12 KPI measures, one blank report page; not opened in
+Power BI Desktop here) and the **Power BI dashboard PDF**, now stored at
 `powerbi/detailed_dashboard_export.pdf` under the SRS-requested filename. It has
 **3 pages** (PDF producer metadata: ReportLab) and its text-extracted KPI totals
 and PO table match the cleaned CSVs. It is recorded as the project's submitted
@@ -15,6 +17,18 @@ exists — do **not** claim those. Below are steps + honest status.
 
 ## Supplied artifacts (2026-12-27)
 
+- **`powerbi/Inventory_analysis_dashboard/`** — editable **Power BI Project (PBIP)**
+  extracted from the user-supplied `Inventory_analysis_dashboard_PBIP.zip` (original
+  zip preserved in `docs/originals/`). Contains a `.pbip` entry point, 6 CSVs in
+  `Data/` that are **SHA-256 identical to `data/cleaned/`**, a TMDL semantic model
+  with **6 tables, 9 relationships and 12 KPI measures**, and a report with **one
+  blank page** (`Inventory Overview`, 1280×720) — no visual containers and no
+  ROP/safety-stock/alert measures. Its `README.txt` explicitly calls it an editable
+  PBIP, not a PBIX export. **Inspected as text/JSON here; not opened or refreshed in
+  Power BI Desktop.** Before refresh, set parameter `pDataFolder` in
+  `SemanticModel/definition/model.tmdl` (currently `C:\Inventory_analysis_dashboard\Data`)
+  to the full local path of the included `Data` folder (or `data/cleaned`). See
+  `reports/pbip_inspection.md` and `powerbi/README.md`.
 - **`powerbi/detailed_dashboard_export.pdf`** — user-supplied Power BI dashboard
   PDF (original name `Inventory_Analysis_Dashboard_Updated.pdf` preserved in
   `docs/originals/`). 3 pages; PDF producer ReportLab. Text-extracted KPI totals
@@ -23,13 +37,18 @@ exists — do **not** claim those. Below are steps + honest status.
   PO-status table matches `cleaned_purchase_orders.csv`.
 - **`powerbi/visuals/`** — 7 chart PNGs + 4 KPI-card PNGs (180 DPI metadata) from
   the user-supplied zip; see `powerbi/visuals/README.md`.
-- **Still missing:** `powerbi/inventory_stockout_dashboard.pbix`, screenshots of a
-  built PBIX, Power BI DAX parity evidence, and (optional) a real published link.
+- **Still missing:** `powerbi/inventory_stockout_dashboard.pbix`, a full multi-page
+  report built in Power BI Desktop (the supplied PBIP has one blank page), screenshots
+  of a built PBIX, Power BI DAX parity evidence, and (optional) a real published link.
 
 ## Build + save
-1. Power BI Desktop -> build 4 pages (`docs/P12_powerbi_dashboard_design.md`)
-   + DAX (`docs/P12_powerbi_dax_measures.md`) on CSVs-from-Oracle-views (Import).
-2. **Save `.pbix`** -> `powerbi/inventory_stockout_dashboard.pbix` (not committed
+1. Open the supplied PBIP in Power BI Desktop:
+   `powerbi/Inventory_analysis_dashboard/Inventory_analysis_dashboard.pbip`; set
+   `pDataFolder` to the full local path of `...\powerbi\Inventory_analysis_dashboard\Data`
+   (or `...\data\cleaned`); **Refresh** and confirm the 6 tables load. Then build the
+   4 pages (`docs/P12_powerbi_dashboard_design.md`) + DAX (`docs/P12_powerbi_dax_measures.md`),
+   adding the ROP/safety-stock/alert measures the supplied model does not yet have.
+2. **Save As `.pbix`** -> `powerbi/inventory_stockout_dashboard.pbix` (not committed
    until actually saved; honest). Keep data snapshot; re-point + Refresh after
    re-exporting Oracle-view CSVs.
 
@@ -63,7 +82,8 @@ distribution. **No fabricated numbers.**
 
 ## Final P13 checklist (honest)
 [x] Dashboard PDF supplied (`powerbi/detailed_dashboard_export.pdf`; 3 pages;
-user-supplied Power BI dashboard PDF) · [ ] PBIX saved · [ ] PBIX screenshots ·
+user-supplied Power BI dashboard PDF) · [x] PBIP supplied (`powerbi/Inventory_analysis_dashboard/`;
+editable project, 1 blank page; not Desktop-verified) · [ ] PBIX saved · [ ] PBIX screenshots ·
 [ ] DAX parity verified · [ ] publish (optional) · [ ] link recorded (only if
 real) · [x] gateway status documented (none for Import CSV snapshot) · [x] no
 fabricated insights · [x] README/P13 updated with honest status.

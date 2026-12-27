@@ -1,0 +1,44 @@
+relationship 4670f254-beb6-44ba-a830-8c135da90a15
+ fromColumn: cleaned_sales.sale_date
+ toColumn: dim_date.full_date
+ crossFilteringBehavior: oneDirection
+
+relationship 7e0f1750-5021-4172-83c5-6524b4c07475
+ fromColumn: cleaned_sales.warehouse_id
+ toColumn: cleaned_warehouses.warehouse_id
+ crossFilteringBehavior: oneDirection
+
+relationship 0ac31671-e5da-4184-abce-3d89adc714dd
+ fromColumn: cleaned_sales.product_id
+ toColumn: cleaned_products.product_id
+ crossFilteringBehavior: oneDirection
+
+relationship 2ed578a0-89e7-466c-a28d-f450ffe601f2
+ fromColumn: cleaned_inventory.warehouse_id
+ toColumn: cleaned_warehouses.warehouse_id
+ crossFilteringBehavior: oneDirection
+
+relationship 5a0a213b-b391-4010-9cc3-108f88a6c920
+ fromColumn: cleaned_inventory.product_id
+ toColumn: cleaned_products.product_id
+ crossFilteringBehavior: oneDirection
+
+relationship 6c5177a0-1476-4c79-867c-553ec0e743b1
+ fromColumn: cleaned_inventory.snapshot_date
+ toColumn: dim_date.full_date
+ crossFilteringBehavior: oneDirection
+
+relationship efe1152f-9fe1-4d3b-8755-ddea955506d6
+ fromColumn: cleaned_purchase_orders.warehouse_id
+ toColumn: cleaned_warehouses.warehouse_id
+ crossFilteringBehavior: oneDirection
+
+relationship 6269e5c5-b615-46ac-9ce0-fb92dc2d050b
+ fromColumn: cleaned_purchase_orders.product_id
+ toColumn: cleaned_products.product_id
+ crossFilteringBehavior: oneDirection
+
+relationship 5f0c754a-cf03-4f66-a445-ff234e01a935
+ fromColumn: cleaned_purchase_orders.order_date
+ toColumn: dim_date.full_date
+ crossFilteringBehavior: oneDirection

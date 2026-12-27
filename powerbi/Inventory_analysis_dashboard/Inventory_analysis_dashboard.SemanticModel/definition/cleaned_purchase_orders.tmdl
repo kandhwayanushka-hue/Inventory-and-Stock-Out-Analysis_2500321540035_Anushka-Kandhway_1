@@ -1,0 +1,74 @@
+table cleaned_purchase_orders
+ measure 'Purchase Orders Count' = COUNTROWS('cleaned_purchase_orders')
+  formatString: #,0
+  displayFolder: KPIs
+ measure 'Ordered Quantity' = SUM('cleaned_purchase_orders'[ordered_qty])
+  formatString: #,0
+  displayFolder: KPIs
+ measure 'Received Quantity' = SUM('cleaned_purchase_orders'[received_qty])
+  formatString: #,0
+  displayFolder: KPIs
+ column 'po_id'
+  dataType: string
+  sourceColumn: po_id
+  summarizeBy: none
+ column 'po_number'
+  dataType: string
+  sourceColumn: po_number
+  summarizeBy: none
+ column 'product_id'
+  dataType: string
+  sourceColumn: product_id
+  summarizeBy: none
+ column 'warehouse_id'
+  dataType: string
+  sourceColumn: warehouse_id
+  summarizeBy: none
+ column 'supplier_id'
+  dataType: string
+  sourceColumn: supplier_id
+  summarizeBy: none
+ column 'order_date'
+  dataType: dateTime
+  sourceColumn: order_date
+  summarizeBy: none
+  formatString: Short Date
+ column 'expected_receipt_date'
+  dataType: dateTime
+  sourceColumn: expected_receipt_date
+  summarizeBy: none
+  formatString: Short Date
+ column 'receipt_date'
+  dataType: dateTime
+  sourceColumn: receipt_date
+  summarizeBy: none
+  formatString: Short Date
+ column 'ordered_qty'
+  dataType: int64
+  sourceColumn: ordered_qty
+  summarizeBy: sum
+ column 'received_qty'
+  dataType: int64
+  sourceColumn: received_qty
+  summarizeBy: sum
+ column 'po_status'
+  dataType: string
+  sourceColumn: po_status
+  summarizeBy: none
+ column 'data_source'
+  dataType: string
+  sourceColumn: data_source
+  summarizeBy: none
+ column 'is_synthetic'
+  dataType: int64
+  sourceColumn: is_synthetic
+  summarizeBy: sum
+ partition cleaned_purchase_orders = m
+  mode: import
+  source =
+   let
+    Source = Csv.Document(File.Contents(pDataFolder & "/cleaned_purchase_orders.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"po_id", type text}, {"po_number", type text}, {"product_id", type text}, {"warehouse_id", type text}, {"supplier_id", type text}, {"order_date", type date}, {"expected_receipt_date", type date}, {"receipt_date", type date}, {"ordered_qty", Int64.Type}, {"received_qty", Int64.Type}, {"po_status", type text}, {"data_source", type text}, {"is_synthetic", Int64.Type}})
+   in
+    ChangedType

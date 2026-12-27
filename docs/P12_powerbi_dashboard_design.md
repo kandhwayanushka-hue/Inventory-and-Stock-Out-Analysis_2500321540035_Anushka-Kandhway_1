@@ -7,6 +7,13 @@ is not available in this environment; this is a complete build spec +
 exact column names. **NOT EXECUTED.** Mirror previews exist in
 `data/powerbi_exports/` (Python-generated; official source is Oracle-view CSVs).
 
+> **Supplied PBIP (2026-12-27):** `powerbi/Inventory_analysis_dashboard/` is an
+> editable Power BI Project supplied by the user: 6 tables, 9 relationships, 12 KPI
+> measures, **1 blank report page** (`Inventory Overview`), no visual containers, no
+> ROP/safety-stock/alert measures. Static inspection in `reports/pbip_inspection.md`;
+> not opened in Power BI Desktop. The 4-page design below is still to be built before
+> saving `powerbi/inventory_stockout_dashboard.pbix`.
+
 ## Data sources (CSV / Oracle-view exports)
 `v_dim_date`, `v_products`, `v_warehouses`, `v_suppliers`, `v_inventory`,
 `v_sales`, `v_purchase_orders`, `v_inventory_reorder`, `v_stock_alerts`,

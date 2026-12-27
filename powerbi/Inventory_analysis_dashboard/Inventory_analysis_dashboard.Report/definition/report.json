@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "version": "5.56",
+      "type": "SharedResources"
+    }
+  },
+  "settings": {
+    "allowChangeFilterTypes": true,
+    "useStylableVisualContainerHeader": true
+  }
+}

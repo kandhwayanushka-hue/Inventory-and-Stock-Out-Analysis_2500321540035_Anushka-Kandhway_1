@@ -31,7 +31,7 @@ no intermediate rounding, **4-dp display**, LT invalid, `recommended_order_qty`.
 
 ## Power BI — NOT EXECUTED
 Dashboard testing checklist `docs/P12/13`, `docs/P15`. Build + verify; no claimed pass.
-User-supplied Power BI dashboard PDF (`powerbi/detailed_dashboard_export.pdf`, 3 pages) and 11 supplied visual PNGs (`powerbi/visuals/`) are included. Power BI Desktop `.pbix`/DAX parity/refresh testing **NOT EXECUTED**; PBIX missing.
+User-supplied Power BI dashboard PDF (`powerbi/detailed_dashboard_export.pdf`, 3 pages), 11 supplied visual PNGs (`powerbi/visuals/`), and the editable PBIP project (`powerbi/Inventory_analysis_dashboard/`; static text/JSON inspection only in `reports/pbip_inspection.md`) are included. Opening/refreshing the PBIP in Power BI Desktop, `.pbix`/DAX parity/refresh testing are **NOT EXECUTED**; PBIX missing. PBIP structure/JSON validity checks passed as static inspection (22 files; 6 CSVs SHA-256 identical to `data/cleaned/`).
 
 ## Detail
 `docs/P15_testing_and_results.md`, `reports/p15_testing/`, `reports/p10_*`, `reports/p8_oracle_execution_report.md`, `reports/p9_analysis_report.md`. **No fabricated PASS; NOT EXECUTED where not run.**
